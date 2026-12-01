@@ -156,4 +156,64 @@
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
   </url>
+  <url>
+    <loc>https://narionhookah.com/distributorluk.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://narionhookah.com/film/narion-distributorluk-filmi-poster.jpg?v=2026v</video:thumbnail_loc>
+      <video:title>NARION Distribütörlük Filmi</video:title>
+      <video:description>Bölgenizin NARION ortağı olun: görüşme, depozitolu ön sipariş, üretim ve onaylar, teslimat.</video:description>
+      <video:content_loc>https://narionhookah.com/film/narion-distributorluk-filmi.mp4?v=2026v</video:content_loc>
+      <video:duration>61</video:duration>
+      <video:publication_date>2026-12-02T01:40:00+03:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://narionhookah.com/tr/distributorluk.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://narionhookah.com/film/narion-distributorluk-filmi-poster.jpg?v=2026v</video:thumbnail_loc>
+      <video:title>NARION Distribütörlük Filmi</video:title>
+      <video:description>Bölgenizin NARION ortağı olun: görüşme, depozitolu ön sipariş, üretim ve onaylar, teslimat.</video:description>
+      <video:content_loc>https://narionhookah.com/film/narion-distributorluk-filmi.mp4?v=2026v</video:content_loc>
+      <video:duration>61</video:duration>
+      <video:publication_date>2026-12-02T01:40:00+03:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://narionhookah.com/en/distributorluk.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://narionhookah.com/film/narion-distributorluk-filmi-poster.jpg?v=2026v</video:thumbnail_loc>
+      <video:title>NARION Distributorship Film</video:title>
+      <video:description>Become NARION&#x27;s partner in your region: meeting, deposit pre-order, production and approvals, delivery.</video:description>
+      <video:content_loc>https://narionhookah.com/film/narion-distributorluk-filmi.mp4?v=2026v</video:content_loc>
+      <video:duration>61</video:duration>
+      <video:publication_date>2026-12-02T01:40:00+03:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://narionhookah.com/ar/distributorluk.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://narionhookah.com/film/narion-distributorluk-filmi-poster.jpg?v=2026v</video:thumbnail_loc>
+      <video:title>فيلم موزّعي NARION</video:title>
+      <video:description>كن شريك NARION في منطقتك: اجتماع، طلب مسبق بعربون، إنتاج وموافقات، تسليم.</video:description>
+      <video:content_loc>https://narionhookah.com/film/narion-distributorluk-filmi.mp4?v=2026v</video:content_loc>
+      <video:duration>61</video:duration>
+      <video:publication_date>2026-12-02T01:40:00+03:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://narionhookah.com/ru/distributorluk.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://narionhookah.com/film/narion-distributorluk-filmi-poster.jpg?v=2026v</video:thumbnail_loc>
+      <video:title>Фильм о дистрибьюции NARION</video:title>
+      <video:description>Станьте партнёром NARION в своём регионе: встреча, предзаказ с депозитом, производство и согласования, поставка.</video:description>
+      <video:content_loc>https://narionhookah.com/film/narion-distributorluk-filmi.mp4?v=2026v</video:content_loc>
+      <video:duration>61</video:duration>
+      <video:publication_date>2026-12-02T01:40:00+03:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
 </urlset>
