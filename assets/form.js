@@ -16,7 +16,7 @@
   var ADRES = 'info@narionhookah.com';
 
   var BASLIK = {
-    'on-kayit': 'NARION ön kayıt',
+    'on-kayit': 'NARION ürün bilgi talebi',
     'b2b': 'NARION B2B başvurusu',
     'iletisim': 'NARION iletişim'
   };
