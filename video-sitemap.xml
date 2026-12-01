@@ -396,4 +396,16 @@
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
   </url>
+  <url>
+    <loc>https://narionhookah.com/reels/index.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://narionhookah.com/film/narion-reels-03-kapak.jpg?v=2026v</video:thumbnail_loc>
+      <video:title>NARION Reels 03 — Kutudan İlk Nefese</video:title>
+      <video:description>Kutu açılışından ilk nefese: NARION Seri 01 tam takım set kurulum adımları.</video:description>
+      <video:content_loc>https://narionhookah.com/film/narion-reels-03-kurulum.mp4?v=2026v</video:content_loc>
+      <video:duration>26</video:duration>
+      <video:publication_date>2026-12-02T01:59:00+03:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
 </urlset>
