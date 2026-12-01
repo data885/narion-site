@@ -216,4 +216,64 @@
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
   </url>
+  <url>
+    <loc>https://narionhookah.com/b2b-kurumsal.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://narionhookah.com/film/narion-kafe-sahibi-filmi-poster.jpg?v=2026v</video:thumbnail_loc>
+      <video:title>Kafe ve Lounge için NARION</video:title>
+      <video:description>Seri 01 modeller ve tam takım setler; yerinde demo ve peşinatlı teklif.</video:description>
+      <video:content_loc>https://narionhookah.com/film/narion-kafe-sahibi-filmi.mp4?v=2026v</video:content_loc>
+      <video:duration>51</video:duration>
+      <video:publication_date>2026-12-02T01:51:00+03:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://narionhookah.com/tr/b2b-kurumsal.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://narionhookah.com/film/narion-kafe-sahibi-filmi-poster.jpg?v=2026v</video:thumbnail_loc>
+      <video:title>Kafe ve Lounge için NARION</video:title>
+      <video:description>Seri 01 modeller ve tam takım setler; yerinde demo ve peşinatlı teklif.</video:description>
+      <video:content_loc>https://narionhookah.com/film/narion-kafe-sahibi-filmi.mp4?v=2026v</video:content_loc>
+      <video:duration>51</video:duration>
+      <video:publication_date>2026-12-02T01:51:00+03:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://narionhookah.com/en/b2b-kurumsal.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://narionhookah.com/film/narion-kafe-sahibi-filmi-poster.jpg?v=2026v</video:thumbnail_loc>
+      <video:title>NARION for Cafés and Lounges</video:title>
+      <video:description>Seri 01 models and full sets; on-site demo and down-payment quote.</video:description>
+      <video:content_loc>https://narionhookah.com/film/narion-kafe-sahibi-filmi.mp4?v=2026v</video:content_loc>
+      <video:duration>51</video:duration>
+      <video:publication_date>2026-12-02T01:51:00+03:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://narionhookah.com/ar/b2b-kurumsal.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://narionhookah.com/film/narion-kafe-sahibi-filmi-poster.jpg?v=2026v</video:thumbnail_loc>
+      <video:title>NARION للمقاهي والصالات</video:title>
+      <video:description>موديلات Seri 01 وأطقم كاملة؛ عرض تجريبي في موقعك وعرض سعر بدفعة مقدمة.</video:description>
+      <video:content_loc>https://narionhookah.com/film/narion-kafe-sahibi-filmi.mp4?v=2026v</video:content_loc>
+      <video:duration>51</video:duration>
+      <video:publication_date>2026-12-02T01:51:00+03:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://narionhookah.com/ru/b2b-kurumsal.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://narionhookah.com/film/narion-kafe-sahibi-filmi-poster.jpg?v=2026v</video:thumbnail_loc>
+      <video:title>NARION для кафе и лаунжей</video:title>
+      <video:description>Модели Seri 01 и полные комплекты; демонстрация на месте и предложение с предоплатой.</video:description>
+      <video:content_loc>https://narionhookah.com/film/narion-kafe-sahibi-filmi.mp4?v=2026v</video:content_loc>
+      <video:duration>51</video:duration>
+      <video:publication_date>2026-12-02T01:51:00+03:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
 </urlset>
