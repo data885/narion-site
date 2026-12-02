@@ -2910,3 +2910,134 @@ body[data-wa-after-hero] .page-hero .crumbs{margin-bottom:14px}
   body[data-wa-after-hero] .page-hero .lead{font-size:15.5px;line-height:1.55}
   body[data-wa-after-hero] .page-hero{padding-block:22px}
 }
+
+/* Consistent alignment within matching component groups; original theme retained. */
+:root {
+  --component-gap: 28px;
+  --control-height: 48px;
+}
+.grid2:has(> .card:first-child):has(> .card:last-child) {
+  align-items: stretch !important;
+}
+.grid2:has(> .card:first-child):has(> .card:last-child) > .card,
+.grid3 > .card,
+.grid4 > .card {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+.grid2:has(> .card:first-child):has(> .card:last-child) > .card > .btn:last-child,
+.grid3 > .card > a:last-child,
+.grid4 > .card > a:last-child {
+  margin-block-start: auto;
+  align-self: flex-start;
+}
+/* Product photographs and the content below them keep independent, equal rows. */
+.grid3 > .card:has(> div > img) > div:first-child { flex-shrink: 0; }
+.grid3 > .card:has(> div > img) > div:last-child {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.grid3 > .card:has(> div > img) > div:last-child > div:last-child {
+  margin-block-start: auto;
+}
+.models { align-items: stretch; }
+.mcard .meta { min-block-size: 76px; }
+.mcard .go { margin-block-start: auto; }
+.cinema-tabs,
+.narion-tablist,
+.filters {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  align-items: stretch;
+  overflow: visible;
+  white-space: normal;
+  mask: none;
+  animation: none;
+}
+.cinema-tab,
+.narion-tablist [role="tab"],
+.filters button,
+.mini-roi-tab,
+.tobacco-pill {
+  min-inline-size: 0;
+  min-block-size: var(--control-height);
+  white-space: normal;
+  line-height: 1.45;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tobacco-pills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.tobacco-pills > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+.mini-roi-tabs { width: 100%; }
+.live-studio-grid { gap: var(--component-gap); }
+.live-studio-card > .btn:last-child { margin-block-start: auto; }
+.live-studio-card > div:last-child:has(> .btn) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.live-studio-card > div:last-child > .btn { padding-inline: 12px; }
+.hmd-studio-shot { margin: 0; }
+.btn:not(.sm),
+.form-grid-2 input:not([type="checkbox"]):not([type="radio"]),
+.form-grid-2 select { min-block-size: var(--control-height); }
+.form-grid-2 > div { display: flex; flex-direction: column; }
+.form-grid-2 > div > label { flex: 1; }
+@media (min-width: 961px) {
+  .hero-in { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
+}
+@media (min-width: 601px) and (max-width: 1024px) {
+  .trust-strip .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trust-strip .ti:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+}
+@media (max-width: 700px) {
+  .narion-tablist,
+  .filters {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-columns: auto;
+    gap: 10px;
+  }
+  .filters > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .narion-tablist [role="tab"], .filters button { padding-inline: 10px; }
+  .cinema-tabs { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); }
+  .grid2:has(> .card:first-child):has(> .card:last-child) > .card {
+    padding: 24px !important;
+  }
+}
+.hero-in > div:first-child > div:has(> .btn) {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+.hero-in > div:first-child > div:has(> .btn) > .btn { padding-inline: 14px; }
+.grid2 > .card:has(> .btn-wa-share) > .btn { margin-block-start: auto; }
+@media (max-width: 960px) {
+  .hero-in > div:first-child > div:has(> .btn) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* Equal control heights across wrapped rows and a centered final option. */
+.tobacco-pills { grid-auto-rows: 1fr; }
+.tobacco-pills > :last-child:nth-child(odd) {
+  inline-size: calc((100% - 8px) / 2);
+  justify-self: center;
+}
+@media (max-width: 700px) {
+  .narion-tablist, .filters { grid-auto-rows: 1fr; }
+  .filters > :last-child:nth-child(odd) {
+    inline-size: calc((100% - 10px) / 2);
+    justify-self: center;
+  }
+}

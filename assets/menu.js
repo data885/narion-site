@@ -23,8 +23,8 @@
   if (!document.getElementById('narion-wa-float')) {
     var lang = (document.documentElement.lang || 'tr').toLowerCase();
     var labelMain = 'WhatsApp Hızlı Hat';
-    var labelSub = '0546 733 1184 • Demo & Teklif';
-    var msg = 'Merhaba NARION, NARION web sitesinden ulaşıyorum. Smart HMD ve nargile koleksiyonu hakkında bilgi / demo talep ediyorum.';
+    var labelSub = '0546 733 1184 • Bilgi & Teklif';
+    var msg = 'Merhaba NARION, NARION web sitesinden ulaşıyorum. Smart HMD ve nargile koleksiyonu hakkında bilgi talep ediyorum.';
 
     if (lang.indexOf('en') === 0) {
       labelMain = 'WhatsApp Concierge';

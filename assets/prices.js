@@ -56,6 +56,13 @@
     }
   };
 
+  var PACKAGE_COPY = {
+    tr: {hmd: "Geliştirme aşamasında · Fiyat ve çıkış tarihi kesinleşmedi.", set: "Geleneksel takım; Smart HMD dahil değildir."},
+    en: {hmd: "In development · Price and launch date are unconfirmed.", set: "Traditional set; Smart HMD is not included."},
+    ar: {hmd: "قيد التطوير · السعر وموعد الإطلاق غير محددين.", set: "طقم تقليدي؛ لا يشمل Smart HMD."},
+    ru: {hmd: "В разработке · Цена и дата выпуска не определены.", set: "Традиционный комплект; Smart HMD не включён."}
+  };
+
   var lang = (document.documentElement.lang || "tr").slice(0, 2);
   if (!I18N[lang]) lang = "tr";
   var t = I18N[lang];
@@ -98,6 +105,10 @@
     if (!p) return null;
     var wrap = el("div", "n-price n-price--" + (variant || "card"));
     wrap.setAttribute("data-n-price", key);
+    if (key === "smart-hmd") {
+      wrap.appendChild(el("div", "n-price-vat", PACKAGE_COPY[lang].hmd));
+      return wrap;
+    }
     var badge = el("span", "n-price-badge", t.badge);
     badge.setAttribute("title", t.launch);
     wrap.appendChild(badge);
@@ -109,7 +120,7 @@
     list.setAttribute("aria-label", fmt(p[1]));
     row.appendChild(list);
     wrap.appendChild(row);
-    var vatLine = t.vat;
+    var vatLine = t.vat + " · " + PACKAGE_COPY[lang].set;
     if (key === "smart-hmd") vatLine = t.hmd + " · " + t.vat;
     wrap.appendChild(el("div", "n-price-vat", vatLine));
     if (extra) wrap.appendChild(el("p", "n-price-period", t.period));
