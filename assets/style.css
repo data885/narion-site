@@ -3041,3 +3041,20 @@ body[data-wa-after-hero] .page-hero .crumbs{margin-bottom:14px}
     justify-self: center;
   }
 }
+
+/* ---------- 03.12.2026 mobil düzeltmeleri ----------
+   1) Hero kartında altın noktalar alt etikete (hero-pill) biniyordu.
+   2) WhatsApp hapı dar ekranda içeriğin üstüne geniş bir şerit çekiyordu.
+   3) Dil seçici ve küçük bağlantılar 24px dokunma alanının altındaydı. */
+.hero-pill { z-index: 7; }
+@media (max-width: 520px) {
+  /* kart 375px'te ~190px yüksek; etiket görselin üstüne değil altına */
+  .hero-visual-card .hero-pill { position: static; margin: 0; border-radius: 0; border-width: 1px 0 0; }
+  .hero-visual-card .hotspot-pin, .hero-visual-card .hero-pill-tag { display: none; } /* kartta yer yok; aynı bilgi aşağıdaki bölümde */
+  .wa-float { padding: 8px; gap: 0; }
+  .wa-float .wa-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .wa-float .wa-ico { width: 44px; height: 44px; }
+  .langs a { min-width: 36px; min-height: 32px; display: inline-flex; align-items: center; justify-content: center; }
+  .stage-z-btn { min-width: 40px; min-height: 40px; }
+  a[href="uc-boyut.html"] { display: inline-flex; min-width: 32px; min-height: 32px; align-items: center; justify-content: center; }
+}
