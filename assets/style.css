@@ -3058,3 +3058,10 @@ body[data-wa-after-hero] .page-hero .crumbs{margin-bottom:14px}
   .stage-z-btn { min-width: 40px; min-height: 40px; }
   a[href="uc-boyut.html"] { display: inline-flex; min-width: 32px; min-height: 32px; align-items: center; justify-content: center; }
 }
+
+/* ---------- 05.12.2026: WhatsApp balonu her ekranda yalnız simge ----------
+   Metin ekran okuyucu için görünmez biçimde kalır. */
+.wa-float { padding: 8px; gap: 0; }
+.wa-float .wa-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.wa-float .wa-ico { width: 48px; height: 48px; }
+.wa-float .wa-ico svg { width: 24px; height: 24px; }
