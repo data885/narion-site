@@ -392,11 +392,11 @@
         var daily = Number(slider.value) || 1;
         var monthly, yearly, coalKg;
         if (currentMode === 'cafe') {
-          // USD örnek lounge modeli (b2b-kurumsal ile aynı): 100 seans/gün için aylık net $4.880 → $1,63/seans
-          var cafePer = 1.63;
+          // USD örnek lounge modeli (b2b-kurumsal ile aynı): 100 seans/gün için aylık net $4.880 (kömür ~375 kg/ay)
+          var cafePer = 4880 / 3000;
           monthly = daily * 30 * cafePer;
-          yearly = daily * 365 * cafePer;
-          coalKg = Math.round(daily * 365 * 0.14);
+          yearly = monthly * 12;
+          coalKg = Math.round(daily * 30 * 12 * 0.125);
         } else {
           // USD örnek ev modeli (smart-hmd calcHomeRoi): net $1,48/seans + örnek risk payı (30 seansta ~$10)
           var sessions = daily * 30;
