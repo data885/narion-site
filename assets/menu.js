@@ -364,53 +364,59 @@
       var waEl = root.querySelector('[data-roi-wa]');
       var currentMode = 'cafe';
 
+      // Fiyat/ROI metinleri: sayfa dili <html lang> ile belirlenir (en/ar/ru üretilmiş sayfalar).
+      var roiLang = (document.documentElement.getAttribute('lang') || locale || 'tr').toLowerCase().slice(0, 2);
+      var ROI_TXT = {
+        tr: { nf: 'tr-TR', day: ' nargile/gün', mo: ' / ay', yr: ' / yıl', kg: ' kg / yıl',
+              cafe: 'Lounge', home: 'Ev',
+              wa: function (d, mode, m) { return 'Merhaba NARION, günde ' + d + ' nargile (' + mode + ') için USD bazlı örnek hesapta aylık ' + m + ' fark çıktı; Smart HMD lansmanı hakkında bilgi almak istiyorum.'; } },
+        en: { nf: 'en-US', day: ' hookahs/day', mo: ' / mo', yr: ' / yr', kg: ' kg / year',
+              cafe: 'lounge', home: 'home',
+              wa: function (d, mode, m) { return 'Hello NARION, for ' + d + ' daily ' + mode + ' sessions the USD example calculation shows ~' + m + '/mo difference. I would like information about the Smart HMD launch.'; } },
+        ar: { nf: 'en-US', day: ' أرجيلة/يوم', mo: ' / شهر', yr: ' / سنة', kg: ' كغ / سنة',
+              cafe: 'صالة', home: 'منزل',
+              wa: function (d, mode, m) { return 'مرحباً NARION، في الحساب التوضيحي بالدولار لعدد ' + d + ' جلسة يومياً (' + mode + ') ظهر فرق شهري يقارب ' + m + '. أرغب في معرفة المزيد عن إطلاق Smart HMD.'; } },
+        ru: { nf: 'ru-RU', day: ' кальянов/день', mo: ' / мес.', yr: ' / год', kg: ' кг / год',
+              cafe: 'лаунж', home: 'дом',
+              wa: function (d, mode, m) { return 'Здравствуйте, NARION! В примерном расчёте в USD для ' + d + ' сеансов в день (' + mode + ') разница составила около ' + m + ' в месяц. Хочу узнать о запуске Smart HMD.'; } }
+      };
+      var RT = ROI_TXT[roiLang] || ROI_TXT.tr;
+
       function formatMoney(val) {
         var rounded = Math.round(val);
-        if (locale === 'en') {
-          return '$' + rounded.toLocaleString('en-US');
-        }
-        return '+' + rounded.toLocaleString('tr-TR') + ' ₺';
+        return '+$' + rounded.toLocaleString(RT.nf);
       }
 
       function renderRoi() {
         if (!slider) return;
         var daily = Number(slider.value) || 1;
-        var isEn = locale === 'en';
         var monthly, yearly, coalKg;
         if (currentMode === 'cafe') {
-          var cafePer = isEn ? 3.2 : 63.74;
+          // USD örnek lounge modeli (b2b-kurumsal ile aynı): 100 seans/gün için aylık net $4.880 → $1,63/seans
+          var cafePer = 1.63;
           monthly = daily * 30 * cafePer;
           yearly = daily * 365 * cafePer;
           coalKg = Math.round(daily * 365 * 0.14);
-        } else if (isEn) {
-          monthly = daily * 30 * 2.8;
-          yearly = daily * 365 * 2.8;
-          coalKg = Math.round(daily * 365 * 0.14);
         } else {
-          // Ev modeli (smart-hmd calcHomeRoi): 30 seans/ay.
-          // Köz 24 + cezve 4,50 + 9g tütün 27 = 55,50 vs elektrik 0,26 + pil 1,00 = 1,26 → 54,24 ₺/seans
-          // Halı/kombi: 200 + 13,33 ₺/seans (30 seansda 600 ₺). Günde 1 → +2.227 ₺/ay, +26.724 ₺/yıl.
+          // USD örnek ev modeli (smart-hmd calcHomeRoi): net $1,48/seans + örnek risk payı (30 seansta ~$10)
           var sessions = daily * 30;
-          var direct = Math.round(sessions * 54.24);
-          var extra = Math.round(200 + sessions * 13.33);
+          var direct = Math.round(sessions * 1.48);
+          var extra = Math.round(5 + sessions * 0.17);
           monthly = direct + extra;
           yearly = monthly * 12;
           coalKg = Math.round(daily * 365 * 0.12);
         }
 
         if (countEl) {
-          countEl.textContent = daily + (isEn ? ' sessions/day' : ' nargile/gün');
+          countEl.textContent = daily + RT.day;
         }
-        if (monthlyEl) monthlyEl.textContent = formatMoney(monthly) + (isEn ? ' / mo' : ' / ay');
-        if (yearlyEl) yearlyEl.textContent = formatMoney(yearly) + (isEn ? ' / yr' : ' / yıl');
+        if (monthlyEl) monthlyEl.textContent = formatMoney(monthly) + RT.mo;
+        if (yearlyEl) yearlyEl.textContent = formatMoney(yearly) + RT.yr;
         if (coalEl) {
-          coalEl.textContent =
-            coalKg.toLocaleString(isEn ? 'en-US' : 'tr-TR') + (isEn ? ' kg / yr' : ' kg / yıl');
+          coalEl.textContent = coalKg.toLocaleString(RT.nf) + RT.kg;
         }
         if (waEl) {
-          var txt = isEn
-            ? 'Hello NARION, for ' + daily + ' daily ' + currentMode + ' sessions I calculated ~' + formatMoney(monthly) + '/mo savings and would like a Smart HMD quote.'
-            : 'Merhaba NARION, günde ' + daily + ' nargile (' + (currentMode === 'cafe' ? 'Kafe & Lounge' : 'Ev') + ') için aylık ' + formatMoney(monthly) + ' tasarruf hesapladım; detaylı bilgi ve demo almak istiyorum.';
+          var txt = RT.wa(daily, currentMode === 'cafe' ? RT.cafe : RT.home, formatMoney(monthly));
           waEl.href = 'https://wa.me/905467331184?text=' + encodeURIComponent(txt);
         }
       }
