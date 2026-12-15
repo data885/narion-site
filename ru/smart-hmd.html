@@ -663,46 +663,57 @@
 
   <!-- EKONOMİK ANALİZ: MALİYET DÜŞÜRME VE ROI RAPORU -->
   <section class="sec sec-border-bottom" id="maliyet-raporu" style="background:radial-gradient(circle at 80% 30%, rgba(212, 175, 55, 0.06) 0%, transparent 65%)">
+    <style>
+      .pazar-sec{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:22px 0 10px}
+      .pazar-sec button{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;padding:9px 14px;border-radius:999px;border:1px solid rgba(201,169,110,.35);background:rgba(10,10,14,.6);color:var(--text-muted);cursor:pointer;min-height:40px}
+      .pazar-sec button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#0b0b0e;font-weight:700}
+      .pazar-sec button:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px}
+      .pazar-not{font-size:12.5px;color:var(--text-muted);line-height:1.6;max-width:760px;margin:0 auto;text-align:center}
+      .pazar-not b{color:#e2e8f0;font-weight:600}
+    </style>
     <div class="wrap">
       <div class="shead" style="text-align:center;max-width:840px;margin:0 auto 36px">
         <span class="eyebrow" style="justify-content:center">Сценарий затрат на основе допущений</span>
         <h2>Пример <br><em>сравнения затрат</em></h2>
-        <p>Расчёты основаны на определённых допущениях по ценам и использованию. <b>Для изделия, которое пока не производится, </b>Smart HMD <b>они не показывают реально полученную экономию </b><b>или доход </b>.</p>
+        <p>Расчёты основаны на ценах на электричество, уголь, табак и персонал в выбранном рынке; они не пересчитываются по курсу. Они не показывают фактическую экономию или доход для Smart HMD, который ещё не производится.</p>
+        <div class="pazar-sec" role="group" aria-label="Валюта и рынок">
+          <button type="button" data-pazar="TRY" aria-pressed="true">₺ Турция</button>
+          <button type="button" data-pazar="AED" aria-pressed="false">AED · ОАЭ</button>
+          <button type="button" data-pazar="SAR" aria-pressed="false">SAR · Саудовская Аравия</button>
+          <button type="button" data-pazar="RUB" aria-pressed="false">₽ Россия</button>
+          <button type="button" data-pazar="EUR" aria-pressed="false">€ Германия</button>
+          <button type="button" data-pazar="USD" aria-pressed="false">$ США</button>
+        </div>
+        <p class="pazar-not" aria-live="polite"><b><span data-m="pazar">Россия</span></b> — примерные цены (декабрь 2026): бытовое электричество <b><span data-m="v_elekEv">9,50 ₽</span>/кВт·ч</b>, электричество для бизнеса <b><span data-m="v_elekIs">12,00 ₽</span>/кВт·ч</b>, уголь <b><span data-m="v_kozEv">1 000 ₽</span>/кг</b> в рознице · <b><span data-m="v_kozIs">750 ₽</span>/кг</b> оптом, кальянный табак <b><span data-m="v_tutEv">12 000 ₽</span>/кг</b> в рознице · <b><span data-m="v_tutIs">9 000 ₽</span>/кг</b> оптом, полная стоимость угольщика <b><span data-m="v_personel">85 000 ₽</span>/мес.</b>, допущение по оборудованию на стол <b><span data-m="v_masa">34 000 ₽</span></b>. Если цифры в ваших счетах другие, изменится и результат.</p>
         <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px">
           <a class="btn gold sm" href="#ev-maliyet-raporu">Расчёт для домашнего пользователя</a>
           <a class="btn glass sm" href="#kafe-maliyet-raporu" style="border-color:rgba(201,169,110,0.45);color:var(--gold-light)">Расчёт для кальянной &amp; лаунжа</a>
-          <a class="btn glass sm" href="#resmi-pdf-raporlar">Корпоративное предложение по парку (PDF)</a>
         </div>
       </div>
 
-      <!-- ===================================================================== -->
-      <!-- BÖLÜM A: EVDE BİREYSEL KULLANICILAR İÇİN MALİYET & TASARRUF HESABI    -->
-      <!-- ===================================================================== -->
+      <!-- BÖLÜM A: EV KULLANICISI -->
       <div id="ev-maliyet-raporu" style="margin-bottom:64px;padding:32px;border-radius:20px;border:1px solid rgba(201,169,110,0.32);background:linear-gradient(145deg, rgba(201,169,110,0.07) 0%, rgba(15,15,20,0.92) 100%)">
-        <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:24px">
-          <div>
-            <span class="eyebrow" style="margin-bottom:6px">Примерный сценарий для домашнего использования (USD • 0,09 кВт·ч электричества + целевой под 13 г)</span>
-            <h3 style="margin:0;font-size:30px">Сценарий затрат для домашнего использования</h3>
-            <p style="font-size:15px;color:#e2e8f0;margin:8px 0 0">Сравните расходы <b>с вашим собственным </b>использованием. Статьи по рискам и <b>оборудованию </b>носят условный характер.</p>
-          </div>
+        <div style="margin-bottom:24px">
+          <span class="eyebrow" style="margin-bottom:6px">Примерный сценарий для дома · 30 сеансов в месяц</span>
+          <h3 style="margin:0;font-size:30px">Сценарий затрат для домашнего использования</h3>
+          <p style="font-size:15px;color:#e2e8f0;margin:8px 0 0">Сравните расходы под своё использование. Статьи рисков и оборудования — допущения.</p>
         </div>
 
-        <!-- EV KULLANICISI 4 KPI KARTI -->
         <div class="grid4" style="margin-bottom:32px">
           <div class="card" style="padding:20px;background:rgba(10,10,14,0.8)">
-            <div style="font-family:var(--f-mono);font-size:11px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase">ДОМА: ЭЛЕКТРИЧЕСТВО ЗА 100 МИН</div>
-            <div style="font-family:var(--f-serif);font-size:34px;color:var(--accent-ok);line-height:1.1;margin:8px 0">~$0,01 <span style="font-size:16px">(1 цент)</span></div>
-            <div style="font-size:12.5px;color:var(--text-muted)">При примерном бытовом тарифе $0,15/кВт·ч зарядка 0,09 кВт·ч на полный сеанс стоит около 1 цента.</div>
+            <div style="font-family:var(--f-mono);font-size:11px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase">ЗАРЯД НА ОДИН СЕАНС</div>
+            <div style="font-family:var(--f-serif);font-size:34px;color:var(--accent-ok);line-height:1.1;margin:8px 0">~<span data-m="ev_sarj_seans">0,86 ₽</span></div>
+            <div style="font-size:12.5px;color:var(--text-muted)">Заряд на полный сеанс 0,09 кВт·ч × <span data-m="v_elekEv">9,50 ₽</span>/кВт·ч по бытовому тарифу. Уголь на тот же сеанс стоит <span data-m="ev_koz_seans">111,11 ₽</span> .</div>
           </div>
           <div class="card" style="padding:20px;background:rgba(10,10,14,0.8)">
-            <div style="font-family:var(--f-mono);font-size:11px;color:#10b981;letter-spacing:0.1em;text-transform:uppercase">ЭКОНОМИЯ ТАБАКА В ЧАШЕ</div>
-            <div style="font-family:var(--f-serif);font-size:34px;color:#10b981;line-height:1.1;margin:8px 0">-9 г <span style="font-size:16px">(цель)</span></div>
-            <div style="font-size:12.5px;color:var(--text-muted)">При целевой закладке 13 г вместо 22 г в примере расходуется на 270 г табака в месяц меньше (~$21,60 при допущении розничной цены $80/кг).</div>
+            <div style="font-family:var(--f-mono);font-size:11px;color:#10b981;letter-spacing:0.1em;text-transform:uppercase">РАЗНИЦА В ТАБАКЕ (ЦЕЛЬ)</div>
+            <div style="font-family:var(--f-serif);font-size:34px;color:#10b981;line-height:1.1;margin:8px 0">−9 г <span style="font-size:16px">/ сеанс</span></div>
+            <div style="font-size:12.5px;color:var(--text-muted)">Целевой под 13 г вместо 22 г: 270 г в месяц, то есть на <span data-m="ev_tut_fark">+3 240 ₽</span> меньше расходов на табак (<span data-m="v_tutEv">12 000 ₽</span>/кг в рознице).</div>
           </div>
           <div class="card" style="padding:20px;background:rgba(10,10,14,0.8)">
-            <div style="font-family:var(--f-mono);font-size:11px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase">ГОДОВАЯ ЧИСТАЯ ВЫГОДА ДОМА</div>
-            <div style="font-family:var(--f-serif);font-size:34px;color:var(--gold-light);line-height:1.1;margin:8px 0">+$648</div>
-            <div style="font-size:12.5px;color:var(--text-muted)">Годовая сумма разницы по углю, табаку и доле рисков в примере с 30 сеансами в месяц (примерное допущение).</div>
+            <div style="font-family:var(--f-mono);font-size:11px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase">ГОДОВАЯ РАЗНИЦА В ПРИМЕРЕ</div>
+            <div style="font-family:var(--f-serif);font-size:34px;color:var(--gold-light);line-height:1.1;margin:8px 0"><span data-m="ev_net_yil">+89 600 ₽</span></div>
+            <div style="font-size:12.5px;color:var(--text-muted)">Годовая сумма разницы по углю, плитке, табаку и резерву рисков при 30 сеансах в месяц; доля батареи вычтена.</div>
           </div>
           <div class="card" style="padding:20px;background:rgba(10,10,14,0.8)">
             <div style="font-family:var(--f-mono);font-size:11px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase">БЕЗОПАСНОСТЬ ДОМА &amp; САЛОНА</div>
@@ -711,336 +722,155 @@
           </div>
         </div>
 
-        <!-- TABLO: EV KULLANICISI 5 KALEMDE AYLIK & SEANS BAŞI GİDER KARŞILAŞTIRMASI -->
         <div style="margin-bottom:32px">
-          <h4 style="margin:0 0 12px;font-size:19px">Примерное сравнение затрат для домашнего пользователя: 1 кальян в день (30 сеансов в месяц) (USD)</h4>
+          <h4 style="margin:0 0 12px;font-size:19px">Примерное сравнение расходов для 1 кальяна в день дома (30 сеансов в месяц)</h4>
           <div tabindex="0" role="region" aria-labelledby="cap-ev-maliyet" class="tablo-kaydir rtable-wrap">
-            <table class="luxe-table" style="--label-2:'Evde Kömürlü Lüle (22g)';--label-3:'Evde NARION Smart HMD (13g)';--label-4:'Ev Kullanıcısı Kazanımı'">
-              <caption id="cap-ev-maliyet" class="sr-only">Таблица сравнения ежемесячных расходов и граммовки табака домашнего пользователя</caption>
-              <thead>
-                <tr>
-                  <th>Статья расходов дома (30 сеансов в месяц)</th>
-                  <th>Дома: чаша с углями (22 г)</th>
-                  <th>Дома: NARION Smart HMD (13 г)</th>
-                  <th>Чистая выгода домашнего пользователя</th>
-                </tr>
-              </thead>
+            <table class="luxe-table" style="--label-2:'Evde Kömürlü Lüle (22g)';--label-3:'Evde Smart HMD (13g)';--label-4:'Aylık Fark'">
+              <caption id="cap-ev-maliyet" class="sr-only">Сравнение месячных расходов для домашнего пользователя</caption>
+              <thead><tr><th>Статья расходов дома (30 сеансов в месяц)</th><th>Дома: чаша с углями (22 г)</th><th>Smart HMD дома (13 г)</th><th>Разница в месяц</th></tr></thead>
               <tbody>
-                <tr>
-                  <th scope="row">1. Розничный уголь (8 кубиков) vs домашнее электричество</th>
-                  <td style="color:#e06c75">$21,00 / мес. ($0,70/сеанс)</td>
-                  <td style="color:var(--accent-ok);font-weight:700">$0,30 / мес. ($0,01/сеанс)</td>
-                  <td><strong>+$20,70/мес.</strong> 0,09 кВт·ч (~$0,01) электричества за сеанс вместо розничного кокосового угля.</td>
-                </tr>
-                <tr>
-                  <th scope="row">2. Электричество угольной плитки-джезвы (2 розжига)</th>
-                  <td style="color:#e06c75">$3,00 / мес. ($0,10/сеанс)</td>
-                  <td style="color:var(--accent-ok);font-weight:700">$0 / мес.</td>
-                  <td><strong>+$3,00/мес.</strong> Электричество плитки-джезвы 1000 Вт, работающей 2 раза за каждый сеанс, и затраты на её замену исчезают.</td>
-                </tr>
-                <tr>
-                  <th scope="row">3. Закладка листового табака в чашу ($80/кг в рознице, пример)</th>
-                  <td style="color:#e06c75">$52,80 / мес. (22 г = 660 г/мес.)</td>
-                  <td style="color:#10b981;font-weight:700">$31,20 / мес. (13 г = 390 г/мес.)</td>
-                  <td><strong>+$21,60/мес.</strong> 22 г в классической чаше против целевого пода 13 г: в примере на 270 г табака в месяц меньше.</td>
-                </tr>
-                <tr>
-                  <th scope="row">4. Риск ожога ковра в салоне &amp; потери тепла от котла зимой</th>
-                  <td style="color:#e06c75">$10 / мес.</td>
-                  <td style="color:var(--accent-ok);font-weight:700">$0 / мес. (цель — нагрев без углей)</td>
-                  <td><strong>+$10/мес.</strong> Примерная доля рисков на прожоги и потери при проветривании; в каждом доме своя.</td>
-                </tr>
-                <tr>
-                  <th scope="row">5. Доля стоимости батарейной ячейки на 800 циклов</th>
-                  <td>$0 / мес.</td>
-                  <td>$0,90 / мес. ($0,03/сеанс)</td>
-                  <td><strong>-$0,90/мес.</strong> Доля долговечных циклов сменного аккумуляторного картриджа большой ёмкости.</td>
-                </tr>
-                <tr class="total-row">
-                  <th scope="row">ИТОГО В МЕСЯЦ ДЛЯ ДОМАШНЕГО ПОЛЬЗОВАТЕЛЯ</th>
-                  <td style="color:#e06c75;font-weight:700">$86,80 / мес.</td>
-                  <td style="color:var(--accent-ok);font-weight:700">$32,40 / мес. (табак + зарядка + батарея)</td>
-                  <td><strong>В ПРИМЕРЕ: ДОМА ~+$54 В МЕСЯЦ, ~+$648 В ГОД ЧИСТОЙ РАЗНИЦЫ</strong></td>
-                </tr>
+                <tr><th scope="row">1. Уголь (8 кубиков) против электричества на заряд</th><td style="color:#e06c75"><span data-m="ev_koz">3 333 ₽</span></td><td style="color:var(--accent-ok);font-weight:700"><span data-m="ev_sarj">25,65 ₽</span></td><td><strong><span data-m="ev_koz_fark">+3 308 ₽</span></strong> · уголь <span data-m="v_kozEv">1 000 ₽</span>/кг, заряд 0,09 кВт·ч/сеанс</td></tr>
+                <tr><th scope="row">2. Электричество плитки для углей</th><td style="color:#e06c75"><span data-m="ev_cezve">191 ₽</span></td><td style="color:var(--accent-ok);font-weight:700">0</td><td><strong>+<span data-m="ev_cezve">191 ₽</span></strong> · плитка 1000 Вт, ~0,67 кВт·ч за сеанс</td></tr>
+                <tr><th scope="row">3. Кальянный табак (22 г против 13 г)</th><td style="color:#e06c75"><span data-m="ev_tutK">7 920 ₽</span></td><td style="color:#10b981;font-weight:700"><span data-m="ev_tutH">4 680 ₽</span></td><td><strong><span data-m="ev_tut_fark">+3 240 ₽</span></strong> · на 270 г меньше в месяц; 13 г — целевое значение</td></tr>
+                <tr><th scope="row">4. Резерв на прожоги ковра и потери на проветривание</th><td style="color:#e06c75"><span data-m="ev_risk">800 ₽</span></td><td style="color:var(--accent-ok);font-weight:700">0</td><td><strong>+<span data-m="ev_risk">800 ₽</span></strong> · примерный резерв рисков; в каждом доме свой</td></tr>
+                <tr><th scope="row">5. Доля циклов батареи</th><td>0</td><td><span data-m="ev_pil">72,00 ₽</span></td><td><strong><span data-m="ev_pil_fark">−72,00 ₽</span></strong> · доля сеанса от картриджа на 800 циклов</td></tr>
+                <tr class="total-row"><th scope="row">ИТОГО В МЕСЯЦ</th><td style="color:#e06c75;font-weight:700"><span data-m="ev_topK">12 244 ₽</span></td><td style="color:var(--accent-ok);font-weight:700"><span data-m="ev_topH">4 778 ₽</span></td><td><strong>В ПРИМЕРЕ: В МЕСЯЦ <span data-m="ev_net_ay">+7 467 ₽</span>, В ГОД <span data-m="ev_net_yil">+89 600 ₽</span></strong></td></tr>
               </tbody>
             </table>
           </div>
         </div>
 
-        <!-- CANLI EV KULLANICISI TASARRUF SİMÜLATÖRÜ -->
         <div class="calc roi-sim" style="margin-bottom:0;background:rgba(10,10,14,0.9)">
           <div class="in">
-            <span class="eyebrow" style="margin-bottom:8px">Интерактивный домашний симулятор (USD • ~$0,01 электричество + целевой под 13 г)</span>
-            <h4 style="margin:0 0 16px;font-size:20px">Рассчитайте свою экономию исходя из того, как часто вы курите дома</h4>
-
+            <span class="eyebrow" style="margin-bottom:8px">Калькулятор для дома · <span data-m="pazar">Россия</span></span>
+            <h4 style="margin:0 0 16px;font-size:20px">Рассчитайте по своей частоте курения</h4>
             <div class="field">
               <label for="homeWeeklySlider"><span>Сколько раз в неделю вы курите кальян дома?</span> <b id="homeWeeklyLbl">7 раз в неделю (1 в день) (30 сеансов/мес.)</b></label>
               <input type="range" id="homeWeeklySlider" min="1" max="21" step="1" value="7" oninput="calcHomeRoi()">
             </div>
-
             <div class="field">
-              <label for="homeDamageSlider"><span>Учитывать ожоги ковра/кресла дома &amp; потери тепла от котла зимой?</span> <b id="homeDamageLbl">Да (с примерной долей рисков)</b></label>
+              <label for="homeDamageSlider"><span>Учитывать резерв на прожоги ковра и потери тепла?</span> <b id="homeDamageLbl">Да (с примерной долей рисков)</b></label>
               <input type="range" id="homeDamageSlider" min="0" max="1" step="1" value="1" oninput="calcHomeRoi()">
             </div>
-
             <div style="font-size:13.5px;color:var(--text-muted);line-height:1.75;border-top:1px solid var(--line);padding-top:14px">
-              <div style="display:flex;justify-content:space-between;margin-bottom:5px">
-                <span>Ежемесячная экономия на угле + плитке-джезве + 9 г табака:</span>
-                <strong id="homeDirectSave" style="color:var(--gold-light)">$44 / мес.</strong>
-              </div>
-              <div style="display:flex;justify-content:space-between;margin-bottom:5px">
-                <span>Примерная доля рисков прожогов и теплопотерь в месяц:</span>
-                <strong id="homeExtraSave" style="color:var(--accent-ok)">$10 / мес.</strong>
-              </div>
-              <div style="display:flex;justify-content:space-between;margin-bottom:5px">
-                <span>Время, сэкономленное за год на ожидании углей на кухне:</span>
-                <strong id="homeTimeSave" style="color:#fff">182 часа / год (8 полных дней)</strong>
-              </div>
-              <div style="display:flex;justify-content:space-between;padding-top:6px;border-top:1px dashed var(--line)">
-                <span>Сэкономленные за год уголь + листовой табак:</span>
-                <strong id="homeCoalKg" style="color:var(--gold)">44 кг угля + 3,3 кг табака / год</strong>
-              </div>
+              <div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:5px"><span>Разница по углю + плитке + табаку (за вычетом доли батареи):</span><strong id="homeDirectSave" style="color:var(--gold-light)">—</strong></div>
+              <div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:5px"><span>Примерный резерв на прожоги и потери тепла:</span><strong id="homeExtraSave" style="color:var(--accent-ok)">—</strong></div>
+              <div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:5px"><span>Время без ожидания углей:</span><strong id="homeTimeSave" style="color:#fff">—</strong></div>
+              <div style="display:flex;justify-content:space-between;gap:12px;padding-top:6px;border-top:1px dashed var(--line)"><span>Меньше угля и табака в год:</span><strong id="homeCoalKg" style="color:var(--gold)">—</strong></div>
             </div>
           </div>
-
           <div class="out">
-            <div>
-              <small>Чистые деньги, остающиеся у вас дома в месяц</small>
-              <b id="homeMonthlyNet">$54 / мес.</b>
-            </div>
-            <div class="line">
-              <small>Чистая экономия, остающаяся у вас дома за 1 год</small>
-              <b id="homeYearlyNet" style="font-size:36px;color:var(--accent-ok)">$648 / год</b>
-            </div>
+            <div><small>Примерная разница в месяц</small><b id="homeMonthlyNet"><span data-m="ev_net_ay">+7 467 ₽</span></b></div>
+            <div class="line"><small>Примерная разница в год</small><b id="homeYearlyNet" style="font-size:36px;color:var(--accent-ok)"><span data-m="ev_net_yil">+89 600 ₽</span></b></div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
-              <a class="btn gold sm" style="flex:1" id="homeWaBtn" href="https://wa.me/905467331184" target="_blank" rel="noopener">Отправить этот расчёт в WhatsApp (0546 733 1184) →</a>
+              <a class="btn gold sm" style="flex:1" id="homeWaBtn" href="https://wa.me/905467331184" target="_blank" rel="noopener">Отправить этот расчёт в WhatsApp →</a>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- ===================================================================== -->
-      <!-- BÖLÜM B: TİCARİ İŞLETME (KAFE & LOUNGE) MALİYET & ROI RAPORU          -->
-      <!-- ===================================================================== -->
+      <!-- BÖLÜM B: KAFE & LOUNGE -->
       <div id="kafe-maliyet-raporu" style="margin-bottom:18px">
-        <span class="eyebrow" style="margin-bottom:6px">Примерный сценарий лаунжа на экспортных рынках (USD • цена и условия оплаты — при запуске)</span>
+        <span class="eyebrow" style="margin-bottom:6px">Примерный сценарий лаунжа · 30 столов, 100 сеансов в день, 2 угольщика</span>
         <h3 style="margin:0 0 20px;font-size:26px">Сценарий затрат для заведений</h3>
       </div>
 
-      <!-- 4 DEV ÇARPICI FİNANSAL & GRAMAJ KPI KARTI -->
       <div class="grid4" style="margin-bottom:44px">
         <div class="card card-gold" style="padding:26px;border-width:2px">
-          <div style="font-family:var(--f-mono);font-size:11.5px;color:var(--accent-ok);letter-spacing:0.1em;text-transform:uppercase;font-weight:700">ПРИМЕРНАЯ РАЗНИЦА В ЗАТРАТАХ НА ЭНЕРГИЮ</div>
-          <div style="font-family:var(--f-serif);font-size:clamp(28px,4vw,38px);color:var(--accent-ok);line-height:1.08;margin:10px 0;font-weight:800">+$2 250<span style="font-size:17px">/мес.</span></div>
-          <div style="font-size:13.5px;color:var(--text-muted)">За сеанс ~0,09 кВт·ч электричества (~$0,01) вместо 8,5 кубиков угля ($0,55) + плитки ($0,06) + доли прожогов/HVAC ($0,15). В примере затраты на энергию ниже примерно на 98%.</div>
+          <div style="font-family:var(--f-mono);font-size:11.5px;color:var(--accent-ok);letter-spacing:0.1em;text-transform:uppercase;font-weight:700">РАЗНИЦА В ЗАТРАТАХ НА ЭНЕРГИЮ</div>
+          <div style="font-family:var(--f-serif);font-size:clamp(26px,3.6vw,36px);color:var(--accent-ok);line-height:1.08;margin:10px 0;font-weight:800"><span data-m="lo_enerji_fark">+316 385 ₽</span><span style="font-size:16px">/мес.</span></div>
+          <div style="font-size:13.5px;color:var(--text-muted)">Уголь (<span data-m="s_koz">88,54 ₽</span>/сеанс) + печь (<span data-m="s_ocak">6,00 ₽</span>) + резерв на прожоги/проветривание вместо ~0,09 кВт·ч электричества (<span data-m="s_elek">1,08 ₽</span>).</div>
         </div>
         <div class="card card-gold" style="padding:26px;border-width:2px;border-color:#10b981">
-          <div style="font-family:var(--f-mono);font-size:11.5px;color:#10b981;letter-spacing:0.1em;text-transform:uppercase;font-weight:700">ЦЕЛЕВОЙ ПОД 13 Г · РАЗНИЦА ПО ТАБАКУ</div>
-          <div style="font-family:var(--f-serif);font-size:clamp(28px,4vw,38px);color:#10b981;line-height:1.08;margin:10px 0;font-weight:800">+$1 620<span style="font-size:17px">/мес.</span></div>
-          <div style="font-size:13.5px;color:var(--text-muted)">22 г в классической чаше; цель для пода Smart HMD — 13 г. В примере: 9 г за сеанс (~$0,54 при $60/кг), разница 27 кг в месяц.</div>
+          <div style="font-family:var(--f-mono);font-size:11.5px;color:#10b981;letter-spacing:0.1em;text-transform:uppercase;font-weight:700">ЦЕЛЕВОЙ ПОД 13 Г · ТАБАК</div>
+          <div style="font-family:var(--f-serif);font-size:clamp(26px,3.6vw,36px);color:#10b981;line-height:1.08;margin:10px 0;font-weight:800"><span data-m="lo_tut_fark">+243 000 ₽</span><span style="font-size:16px">/мес.</span></div>
+          <div style="font-size:13.5px;color:var(--text-muted)">Разница 9 г на сеанс (<span data-m="s_tut_fark">81,00 ₽</span>), 27 кг в месяц; по оптовой цене <span data-m="v_tutIs">9 000 ₽</span>/кг.</div>
         </div>
         <div class="card card-gold" style="padding:26px;border-width:2px">
-          <div style="font-family:var(--f-mono);font-size:11.5px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;font-weight:700">ПРИМЕРНАЯ РАЗНИЦА ПО ПЕРСОНАЛУ (50%)</div>
-          <div style="font-family:var(--f-serif);font-size:clamp(28px,4vw,38px);color:var(--gold-light);line-height:1.08;margin:10px 0;font-weight:800">+$1 200<span style="font-size:17px">/мес.</span></div>
-          <div style="font-size:13.5px;color:var(--text-muted)">2 угольщика × $1 200/мес. полной стоимости; примерная чистая разница после вычета 50% на ротацию зарядки и мойку подов.</div>
+          <div style="font-family:var(--f-mono);font-size:11.5px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;font-weight:700">РАЗНИЦА В ТРУДЕ (50%)</div>
+          <div style="font-family:var(--f-serif);font-size:clamp(26px,3.6vw,36px);color:var(--gold-light);line-height:1.08;margin:10px 0;font-weight:800"><span data-m="lo_is_fark">+85 000 ₽</span><span style="font-size:16px">/мес.</span></div>
+          <div style="font-size:13.5px;color:var(--text-muted)">2 угольщика × <span data-m="v_personel">85 000 ₽</span> полной стоимости каждый; половина вычтена на ротацию зарядки и мойку подов.</div>
         </div>
         <div class="card card-gold" style="padding:26px;border-width:2px">
-          <div style="font-family:var(--f-mono);font-size:11.5px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;font-weight:700">ПРИМЕРНАЯ ЧИСТАЯ РАЗНИЦА С УЧЁТОМ ИЗНОСА</div>
-          <div style="font-family:var(--f-serif);font-size:clamp(28px,4vw,38px);color:#fff;line-height:1.08;margin:10px 0;font-weight:800">+$4 880<span style="font-size:17px">/мес.</span></div>
-          <div style="font-size:13.5px;color:var(--text-muted)">$2 250 + $1 620 + $1 200 − $190 резерв на батарею и износ = +$4 880/мес. +$58 560 примерной чистой разницы в год (примерные вложения в парк ~$12 000, окупаемость ~2,5 мес.).</div>
+          <div style="font-family:var(--f-mono);font-size:11.5px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;font-weight:700">ЧИСТЫМИ ПОСЛЕ ИЗНОСА</div>
+          <div style="font-family:var(--f-serif);font-size:clamp(26px,3.6vw,36px);color:#fff;line-height:1.08;margin:10px 0;font-weight:800"><span data-m="lo_net_ay">+628 685 ₽</span><span style="font-size:16px">/мес.</span></div>
+          <div style="font-size:13.5px;color:var(--text-muted)">Доля батареи и износа (<span data-m="lo_pilyip">−15 700 ₽</span>) вычтена. В год <span data-m="lo_net_yil">+7 544 220 ₽</span>; <span data-m="lo_capex">1 020 000 ₽</span> примерные вложения в парк окупаются за ~<span data-m="lo_geri">1,6</span> мес.</div>
         </div>
       </div>
 
-      <!-- TABLO 1: 1 SEANSLIK ÖRNEK ELEKTRİK, KÖZ VE TÜTÜN GRAMAJ MATEMATİĞİ -->
       <div style="margin-bottom:44px">
         <h3 style="margin-bottom:10px;font-size:22px">Пример расчёта расходов на сеанс</h3>
-        <p style="font-size:14px;color:var(--text-muted);margin-bottom:16px">Электричество, <b>Цены на уголь и табак </b>приведены как <b>примерные допущения. Фактические </b>результаты <b>зависят от испытаний </b>изделия <b>и </b>и условий <b></b>работы заведения.</p>
+        <p style="font-size:14px;color:var(--text-muted);margin-bottom:16px">Стоимость электричества, угля и табака — оптовые цены выбранного рынка. Реальные результаты зависят от испытаний продукта и условий заведения.</p>
         <div tabindex="0" role="region" aria-labelledby="cap-seans-maliyet" class="tablo-kaydir rtable-wrap">
-          <table class="luxe-table" style="--label-2:'Geleneksel Kömürlü Lüle (22g)';--label-3:'NARION Smart HMD (13g Pod)';--label-4:'Fiziksel &amp; Ticari Gerçek'">
-            <caption id="cap-seans-maliyet" class="sr-only">Таблица сравнения электричества, углей и табака за одну сессию</caption>
-            <thead>
-              <tr>
-                <th>Статья расходов за сессию (95–105 мин)</th>
-                <th>Классическая чаша с углями (22 г)</th>
-                <th>NARION Smart HMD (под 13 г)</th>
-                <th>Допущения примерного расчёта</th>
-              </tr>
-            </thead>
+          <table class="luxe-table" style="--label-2:'Kömürlü Lüle (22g)';--label-3:'Smart HMD (13g Pod)';--label-4:'Varsayım'">
+            <caption id="cap-seans-maliyet" class="sr-only">Сравнение электричества, угля и табака за один сеанс</caption>
+            <thead><tr><th>Статья сеанса (95–105 мин)</th><th>Чаша с углями (22 г)</th><th>Smart HMD (под 13 г)</th><th>Допущение</th></tr></thead>
             <tbody>
-              <tr>
-                <th scope="row">1. Тепловая энергия (угли и сетевое электричество)</th>
-                <td style="color:#e06c75">$0,55 (8,5 кубика кокосового угля)</td>
-                <td style="color:var(--accent-ok);font-weight:700">~$0,01 (0,09 кВт·ч электричества)</td>
-                <td>Батарея 72 Вт·ч ÷ КПД зарядки 82% ≈ 0,088 кВт·ч; при примерном тарифе $0,12/кВт·ч ≈ $0,01. В примере затраты на энергию ниже примерно на 98% (уголь + плитка $0,61 → ~$0,01).</td>
-              </tr>
-              <tr>
-                <th scope="row">2. Электричество промышленной печи для углей</th>
-                <td style="color:#e06c75">$0,06 (доля плитки 2,5–3 кВт)</td>
-                <td style="color:var(--accent-ok);font-weight:700">$0,00 (без плитки для угля)</td>
-                <td>Нагрузка по электричеству на сеанс от промышленной угольной плиты, работающей 12 часов в день, полностью исчезает.</td>
-              </tr>
-              <tr>
-                <th scope="row">3. Загрузка чаши листовым табаком (граммовка)</th>
-                <td style="color:#e06c75">$1,32 (22 г × $0,06/г)</td>
-                <td style="color:#10b981;font-weight:700">$0,78 (цель 13 г × $0,06/г)</td>
-                <td><b>В примере разница 9 г табака (~$0,54) за сеанс.</b> Закладка 13 г — целевое значение; фактическое будет уточнено испытаниями продукта.</td>
-              </tr>
-              <tr>
-                <th scope="row">4. Батарея на 800 циклов &amp; 10% износа оборудования</th>
-                <td>$0,00</td>
-                <td>$0,06 ($0,03 батарея + $0,03 износ)</td>
-                <td>В пример включены доля циклов элемента батареи ($0,03) и годовой резерв на износ парка 10% (~$0,03).</td>
-              </tr>
-              <tr class="total-row">
-                <th scope="row">ИТОГО ЗА СЕССИЮ: ЧАША + ЭНЕРГИЯ</th>
-                <td style="color:#e06c75;font-weight:700">$1,93 / сеанс</td>
-                <td style="color:var(--accent-ok);font-weight:700">$0,85 / сеанс</td>
-                <td><strong>В ПРИМЕРЕ: РАЗНИЦА +$1,08 ЗА СЕАНС (ЗАТРАТЫ НА МАТЕРИАЛЫ НИЖЕ ~56%)</strong></td>
-              </tr>
+              <tr><th scope="row">1. Тепловая энергия</th><td style="color:#e06c75"><span data-m="s_koz">88,54 ₽</span> (8,5 кубика угля)</td><td style="color:var(--accent-ok);font-weight:700"><span data-m="s_elek">1,08 ₽</span> (0,09 кВт·ч)</td><td>Уголь <span data-m="v_kozIs">750 ₽</span>/кг оптом; электричество <span data-m="v_elekIs">12,00 ₽</span>/кВт·ч по тарифу для бизнеса.</td></tr>
+              <tr><th scope="row">2. Электричество печи для углей</th><td style="color:#e06c75"><span data-m="s_ocak">6,00 ₽</span></td><td style="color:var(--accent-ok);font-weight:700">0</td><td>Доля ~0,5 кВт·ч промышленной печи на сеанс.</td></tr>
+              <tr><th scope="row">3. Кальянный табак</th><td style="color:#e06c75"><span data-m="s_tutK">198,00 ₽</span> (22 г)</td><td style="color:#10b981;font-weight:700"><span data-m="s_tutH">117,00 ₽</span> (цель 13 г)</td><td><span data-m="v_tutIs">9 000 ₽</span>/кг оптом. Заправка пода 13 г — цель, уточнится испытаниями.</td></tr>
+              <tr><th scope="row">4. Батарея + 10% износа оборудования</th><td>0</td><td><span data-m="s_pilyip">5,23 ₽</span></td><td>Доля циклов батареи и годовой резерв износа парка 10%.</td></tr>
+              <tr class="total-row"><th scope="row">ИТОГО ЗА СЕАНС</th><td style="color:#e06c75;font-weight:700"><span data-m="s_topK">292,54 ₽</span></td><td style="color:var(--accent-ok);font-weight:700"><span data-m="s_topH">123,31 ₽</span></td><td><strong>В ПРИМЕРЕ НА СЕАНС: <span data-m="s_fark">+169,23 ₽</span> РАЗНИЦА (МАТЕРИАЛЫ ДЕШЕВЛЕ ~НА<span data-m="s_yuzde">58</span> %)</strong></td></tr>
             </tbody>
           </table>
         </div>
       </div>
 
-      <!-- TABLO 2: TİCARİ İŞLETME (LOUNGE & KAFE) AYLIK 6 KALEMLİ GİDER TABLOSU -->
       <div style="margin-bottom:48px">
         <h3 style="margin-bottom:10px;font-size:22px">Пример ежемесячного сравнения для заведения</h3>
-        <p style="font-size:14px;color:var(--text-muted);margin-bottom:16px"><b>Таблица </b>составлена исходя из допущения 100 сеансов в день. <b>Расходы на персонал и </b>риски у каждого заведения различаются.</p>
+        <p style="font-size:14px;color:var(--text-muted);margin-bottom:16px">При допущении 100 сеансов в день (3 000 в месяц). Затраты на персонал и риски у каждого заведения свои.</p>
         <div tabindex="0" role="region" aria-labelledby="cap-aylik-maliyet" class="tablo-kaydir rtable-wrap">
-          <table class="luxe-table" style="--label-2:'Kömürlü Kafe (Aylık)';--label-3:'NARION Kafe (Aylık)';--label-4:'Aylık Net İşletme Avantajı'">
-            <caption id="cap-aylik-maliyet" class="sr-only">Таблица ежемесячного сравнения расходов на угли, табак и труд для коммерческого заведения</caption>
-            <thead>
-              <tr>
-                <th>Статья операций &amp; рецептуры</th>
-                <th>Кальянная на углях (в месяц)</th>
-                <th>Кальянная NARION (в месяц)</th>
-                <th>Чистое месячное преимущество для заведения</th>
-              </tr>
-            </thead>
+          <table class="luxe-table" style="--label-2:'Kömürlü Kafe (Aylık)';--label-3:'Smart HMD Kafe (Aylık)';--label-4:'Aylık Fark'">
+            <caption id="cap-aylik-maliyet" class="sr-only">Месячное сравнение угля, табака и труда в коммерческом заведении</caption>
+            <thead><tr><th>Статья расходов</th><th>Кальянная на углях (в месяц)</th><th>Кафе со Smart HMD (в месяц)</th><th>Разница в месяц</th></tr></thead>
             <tbody>
-              <tr>
-                <th scope="row">1. Угли (8,5 кубика) и сетевое электричество (0,09 кВт·ч)</th>
-                <td style="color:#e06c75">$1 650 (375 кг угля)</td>
-                <td style="color:var(--accent-ok);font-weight:700">~$30 (270 кВт·ч электричества)</td>
-                <td><strong>+$1 620/мес.</strong> примерная разница по энергии (в примере ниже ~98% • ~4,5 т угля в год меньше).</td>
-              </tr>
-              <tr>
-                <th scope="row">2. Расход листового табака (22 г против 13 г в поде)</th>
-                <td style="color:#e06c75">$3 960 (66 кг табака)</td>
-                <td style="color:#10b981;font-weight:700">$2 340 (39 кг табака)</td>
-                <td><strong>+$1 620/мес.</strong> С целевым подом 13 г в примере расходуется на 27 кг табака меньше в месяц и на 324 кг в год (допущение: опт $60/кг).</td>
-              </tr>
-              <tr>
-                <th scope="row">3. Электричество промышленной печи для углей</th>
-                <td style="color:#e06c75">$180</td>
-                <td style="color:var(--accent-ok);font-weight:700">$0</td>
-                <td><strong>+$180/мес.</strong> Промышленные угольные плиты полностью исключаются.</td>
-              </tr>
-              <tr>
-                <th scope="row">4. Угольщик &amp; труд на подготовке (2 смены)</th>
-                <td style="color:#e06c75">$2 400 (2 угольщика, полная стоимость)</td>
-                <td style="color:var(--gold-light);font-weight:700">$1 200 (50% — зарядка и мойка подов)</td>
-                <td><strong>+$1 200/мес. нетто</strong> Чистый выигрыш в 1 смену за вычетом работы по ротации картриджей и мойке камер.</td>
-              </tr>
-              <tr>
-                <th scope="row">5. Прогары стола и ковра &amp; вентиляция (ОВК)</th>
-                <td style="color:#e06c75">$450</td>
-                <td style="color:var(--accent-ok);font-weight:700">$0</td>
-                <td><strong>+$450/мес.</strong> Примерная доля прожогов/HVAC $0,15 за сеанс; без открытых углей цель — снизить риск прожогов и нагрузку на вытяжку и кондиционирование.</td>
-              </tr>
-              <tr>
-                <th scope="row">6. Батарея на 800 циклов + 10% износа оборудования в год</th>
-                <td>$0</td>
-                <td style="color:#f59e0b;font-weight:700">$190</td>
-                <td><strong>-$190/мес.</strong> Доля элементов батареи ($90) + годовой резерв на износ парка 10% ($100).</td>
-              </tr>
-              <tr class="total-row">
-                <th scope="row">ИТОГО ЗА МЕСЯЦ: РЕЦЕПТУРА + ОПЕРАЦИИ</th>
-                <td style="color:#e06c75;font-weight:700">$8 640 / мес.</td>
-                <td style="color:var(--accent-ok);font-weight:700">$3 760 / мес.</td>
-                <td><strong>В ПРИМЕРЕ: +$4 880 ЧИСТОЙ РАЗНИЦЫ В МЕСЯЦ (ПАРК ~$12 000 → ОКУПАЕМОСТЬ ~2,5 МЕС.)</strong></td>
-              </tr>
+              <tr><th scope="row">1. Уголь против сетевого электричества</th><td style="color:#e06c75"><span data-m="a_koz">265 625 ₽</span> (~354 кг угля)</td><td style="color:var(--accent-ok);font-weight:700"><span data-m="a_elek">3 240 ₽</span> (270 кВт·ч)</td><td><strong><span data-m="a_koz_fark">+262 385 ₽</span></strong></td></tr>
+              <tr><th scope="row">2. Кальянный табак (22 г против 13 г)</th><td style="color:#e06c75"><span data-m="a_tutK">594 000 ₽</span> (66 кг)</td><td style="color:#10b981;font-weight:700"><span data-m="a_tutH">351 000 ₽</span> (39 кг)</td><td><strong><span data-m="lo_tut_fark">+243 000 ₽</span></strong> · на 27 кг меньше в месяц</td></tr>
+              <tr><th scope="row">3. Электричество печи для углей</th><td style="color:#e06c75"><span data-m="a_ocak">18 000 ₽</span></td><td style="color:var(--accent-ok);font-weight:700">0</td><td><strong>+<span data-m="a_ocak">18 000 ₽</span></strong></td></tr>
+              <tr><th scope="row">4. Труд угольщиков (2 человека)</th><td style="color:#e06c75"><span data-m="a_isK">170 000 ₽</span></td><td style="color:var(--gold-light);font-weight:700"><span data-m="a_isH">85 000 ₽</span> (зарядка и мойка подов)</td><td><strong><span data-m="lo_is_fark">+85 000 ₽</span></strong></td></tr>
+              <tr><th scope="row">5. Резерв на прожоги столов/ковров и проветривание</th><td style="color:#e06c75"><span data-m="a_risk">36 000 ₽</span></td><td style="color:var(--accent-ok);font-weight:700">0</td><td><strong>+<span data-m="a_risk">36 000 ₽</span></strong> · примерный резерв</td></tr>
+              <tr><th scope="row">6. Батарея + 10% годового износа оборудования</th><td>0</td><td style="color:#f59e0b;font-weight:700"><span data-m="a_pil">7 200 ₽</span> + <span data-m="a_yip">8 500 ₽</span></td><td><strong><span data-m="lo_pilyip">−15 700 ₽</span></strong></td></tr>
+              <tr class="total-row"><th scope="row">ИТОГО В МЕСЯЦ</th><td style="color:#e06c75;font-weight:700"><span data-m="a_topK">1 083 625 ₽</span></td><td style="color:var(--accent-ok);font-weight:700"><span data-m="a_topH">454 940 ₽</span></td><td><strong>В ПРИМЕРЕ: В МЕСЯЦ <span data-m="lo_net_ay">+628 685 ₽</span> ЧИСТАЯ РАЗНИЦА · <span data-m="lo_capex">1 020 000 ₽</span> ПАРК → ~<span data-m="lo_geri">1,6</span> МЕС. ОКУПАЕМОСТЬ</strong></td></tr>
             </tbody>
           </table>
         </div>
       </div>
 
-      <!-- CANLI İNTERAKTİF KAFE TASARRUF SİMÜLATÖRÜ -->
       <div class="calc roi-sim" style="margin-bottom:40px">
         <div class="in">
-          <span class="eyebrow" style="margin-bottom:10px">Интерактивный симулятор лаунжа (USD • 0,09 кВт·ч электричества + целевой под 13 г)</span>
+          <span class="eyebrow" style="margin-bottom:10px">Калькулятор лаунжа · <span data-m="pazar">Россия</span></span>
           <h3 style="margin-bottom:18px;font-size:22px">Измените допущения под своё заведение</h3>
-
           <div class="field">
             <label for="hmdDailySlider"><span>Среднее число кальянов в день:</span> <b id="hmdDailyLbl">100 сессий / день</b></label>
             <input type="range" id="hmdDailySlider" min="20" max="300" step="5" value="100" oninput="calcHmdRoi()">
           </div>
-
           <div class="field">
-            <label for="hmdTobaccoSlider"><span>Оптовая цена табака (USD/кг • 22 г → цель 13 г = в примере 9 г/сеанс):</span> <b id="hmdTobaccoLbl">$60/кг (+$1 620/мес.)</b></label>
-            <input type="range" id="hmdTobaccoSlider" min="30" max="150" step="5" value="60" oninput="calcHmdRoi()">
+            <label for="hmdTobaccoSlider"><span>Ваша оптовая цена табака (за кг · 22 г → цель 13 г):</span> <b id="hmdTobaccoLbl">—</b></label>
+            <input type="range" id="hmdTobaccoSlider" min="800" max="4000" step="50" value="1600" oninput="calcHmdRoi()">
           </div>
-
           <div class="field">
-            <label for="hmdStaffSlider"><span>Число угольщиков ($1 200/мес. полной стоимости на человека • вычитается 50% на подготовку):</span> <b id="hmdStaffLbl">2 сотр. (нетто +$1 200)</b></label>
+            <label for="hmdStaffSlider"><span>Число угольщиков (половина остаётся на зарядку и мойку):</span> <b id="hmdStaffLbl">—</b></label>
             <input type="range" id="hmdStaffSlider" min="0" max="4" step="1" value="2" oninput="calcHmdRoi()">
           </div>
-
           <div style="font-size:13.5px;color:var(--text-muted);line-height:1.75;border-top:1px solid var(--line);padding-top:16px">
-            <div style="display:flex;justify-content:space-between;margin-bottom:6px">
-              <span>Уголь в месяц (8,5 кубика) + плитка + прожоги/HVAC − электричество (~$0,01/сеанс):</span>
-              <strong id="hmdMatSave" style="color:var(--gold-light)">+$2 250 / мес.</strong>
-            </div>
-            <div style="display:flex;justify-content:space-between;margin-bottom:6px">
-              <span>Ежемесячный выигрыш по граммовке табака (22 г → 13 г = 9 г/сеанс):</span>
-              <strong id="hmdTobSave" style="color:#10b981;font-size:15px">+$1 620 / мес. (27,0 кг/мес.)</strong>
-            </div>
-            <div style="display:flex;justify-content:space-between;margin-bottom:6px">
-              <span>Чистый выигрыш по труду 50% (за вычетом зарядки &amp; мойки чаш):</span>
-              <strong id="hmdStaffSave" style="color:var(--accent-ok);font-size:15px">+$1 200 / мес.</strong>
-            </div>
-            <div style="display:flex;justify-content:space-between;margin-bottom:6px">
-              <span>Аккумулятор на 800 циклов + годовой резерв на износ оборудования 10%:</span>
-              <strong id="hmdWearReserve" style="color:#f59e0b">-$190 / мес.</strong>
-            </div>
-            <div style="display:flex;justify-content:space-between;margin-bottom:6px">
-              <span>Примерные вложения в парк (допущение ~$400 на стол, включая условные $300 за Smart HMD; цена — при запуске) и окупаемость:</span>
-              <strong id="hmdCapexPayback" style="color:var(--gold)">~$12 000 (30 столов) • ~2,5 мес.</strong>
-            </div>
-            <div style="display:flex;justify-content:space-between;padding-top:6px;border-top:1px dashed var(--line)">
-              <span>Сэкономленные за год уголь &amp; табак:</span>
-              <strong id="hmdPayback" style="color:var(--gold)">4,5 т угля + 324 кг табака / год</strong>
-            </div>
+            <div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:6px"><span>Уголь + печь + резерв на прожоги − электричество:</span><strong id="hmdMatSave" style="color:var(--gold-light)">—</strong></div>
+            <div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:6px"><span>Разница в табаке (9 г/сеанс):</span><strong id="hmdTobSave" style="color:#10b981">—</strong></div>
+            <div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:6px"><span>Чистая разница в труде:</span><strong id="hmdStaffSave" style="color:var(--accent-ok)">—</strong></div>
+            <div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:6px"><span>Резерв на батарею и износ:</span><strong id="hmdWearReserve" style="color:#f59e0b">—</strong></div>
+            <div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:6px"><span>Примерные вложения в парк (на стол <span data-m="v_masa">34 000 ₽</span>; цена Smart HMD определится при запуске) и окупаемость:</span><strong id="hmdCapexPayback" style="color:var(--gold)">—</strong></div>
+            <div style="display:flex;justify-content:space-between;gap:12px;padding-top:6px;border-top:1px dashed var(--line)"><span>Меньше угля и табака в год:</span><strong id="hmdPayback" style="color:var(--gold)">—</strong></div>
           </div>
         </div>
-
         <div class="out">
-          <div>
-            <small>Ежемесячная чистая выгода за вычетом резерва на износ</small>
-            <b id="hmdMonthlyNet">$4 880</b>
-          </div>
-          <div class="line">
-            <small>Годовой общий рост чистой прибыли</small>
-            <b id="hmdYearlyNet" style="font-size:38px;color:var(--accent-ok)">$58 560</b>
-          </div>
+          <div><small>Примерная чистая разница в месяц после износа</small><b id="hmdMonthlyNet"><span data-m="lo_net_ay">+628 685 ₽</span></b></div>
+          <div class="line"><small>Примерная чистая разница в год</small><b id="hmdYearlyNet" style="font-size:38px;color:var(--accent-ok)"><span data-m="lo_net_yil">+7 544 220 ₽</span></b></div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
             <a class="btn gold sm" style="flex:1" id="hmdWaBtn" href="https://wa.me/905467331184" target="_blank" rel="noopener">Оставить заявку на парк (WhatsApp) →</a>
           </div>
         </div>
       </div>
 
-      <!-- KURUMSAL TEKLİF PDF -->
-      <div id="resmi-pdf-raporlar">
-        <h3 style="margin-bottom:8px;font-size:20px">Корпоративное информационное досье</h3>
-        <p style="font-size:14px;color:var(--text-muted);margin-bottom:0">Ознакомьтесь с планируемым корпоративным подходом. На этом этапе обязательств по продаже или поставке Smart HMD не принимается.</p>
-
-        <div class="report-dl-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
-
-
-          
-        </div>
-      </div>
-
+      <p class="pazar-not">Источники: бытовое электричество в Турции по тарифу EPDK от 4 апреля 2026 (с налогами, нижняя ступень); цены на электричество для бизнеса, уголь и табак — рыночные примеры розницы/опта за декабрь 2026; стоимость персонала — допущение выше расходов работодателя на МРОТ 2026. Для других рынков также использованы местные примеры цен.</p>
     </div>
   </section>
 
@@ -1363,118 +1193,7 @@ function toggleBoost() {
   }
 }
 
-function calcHmdRoi() {
-  const dailyEl = document.getElementById('hmdDailySlider');
-  const staffEl = document.getElementById('hmdStaffSlider');
-  if (!dailyEl || !staffEl) return;
-  const daily = parseInt(dailyEl.value, 10) || 100;
-  const tobEl = document.getElementById('hmdTobaccoSlider');
-  const tobKg = tobEl ? (parseInt(tobEl.value, 10) || 60) : 60;
-  const staff = parseInt(staffEl.value, 10) || 0;
-
-  if (!CSS.supports('accent-color', '#d4af37')) {
-    const p1 = ((daily - 20) / (300 - 20)) * 100;
-    const p2 = (staff / 4) * 100;
-    dailyEl.style.setProperty('--progress', p1 + '%');
-    if (tobEl) tobEl.style.setProperty('--progress', (((tobKg - 30) / (150 - 30)) * 100) + '%');
-    staffEl.style.setProperty('--progress', p2 + '%');
-  }
-  const num = function (n) { return n.toLocaleString('ru-RU'); };
-  const dec1 = function (n) { return n.toLocaleString('ru-RU', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); };
-
-  // USD örnek model (ihracat pazarlarındaki bir lounge için varsayımlar; b2b-kurumsal ile aynı)
-  const staffNetSave = staff * 600;
-  const estTables = Math.max(6, Math.round(daily * 0.3));
-  const estCapex = estTables * 400;
-  const cellCycleMonth = Math.round(daily * 30 * 0.03);
-  const equipWearMonth = Math.round((estCapex * 0.10) / 12);
-  const wearReserve = cellCycleMonth + equipWearMonth;
-
-  const matSave = Math.round(daily * 22.5);
-  const tobKgSavedMonth = (daily * 30 * 9) / 1000;
-  const tobKgSavedYear  = Math.round(tobKgSavedMonth * 12);
-  const tobSaveMonth    = Math.round(tobKgSavedMonth * tobKg);
-
-  document.getElementById('hmdDailyLbl').innerText = daily + ' сессий / день';
-  if (document.getElementById('hmdTobaccoLbl')) {
-    document.getElementById('hmdTobaccoLbl').innerText = '$' + num(tobKg) + '/кг (+$' + num(tobSaveMonth) + '/мес.)';
-  }
-  document.getElementById('hmdStaffLbl').innerText = staff + ' сотр. (нетто +$' + num(staffNetSave) + ')';
-
-  const monthlyNet = Math.max(0, matSave + tobSaveMonth + staffNetSave - wearReserve);
-  const yearlyNet = monthlyNet * 12;
-  const paybackMonths = monthlyNet > 0 ? dec1(estCapex / monthlyNet) : '—';
-  const coalKgYear = Math.round(daily * 30 * 12 * 0.125);
-  const coalTonYear = dec1(coalKgYear / 1000);
-
-  document.getElementById('hmdMatSave').innerText = '+$' + num(matSave) + ' / мес.';
-  if (document.getElementById('hmdTobSave')) {
-    document.getElementById('hmdTobSave').innerText = '+$' + num(tobSaveMonth) + ' / мес. (' + dec1(tobKgSavedMonth) + ' кг/мес.)';
-  }
-  document.getElementById('hmdStaffSave').innerText = '+$' + num(staffNetSave) + ' / мес.';
-  if (document.getElementById('hmdWearReserve')) {
-    document.getElementById('hmdWearReserve').innerText = '-$' + num(wearReserve) + ' / мес.';
-  }
-  if (document.getElementById('hmdCapexPayback')) {
-    document.getElementById('hmdCapexPayback').innerText = '~$' + num(estCapex) + ' (' + estTables + ' столов) • ~' + paybackMonths + ' мес.';
-  }
-  document.getElementById('hmdPayback').innerText = coalTonYear + ' т угля + ' + num(tobKgSavedYear) + ' кг табака / год';
-  document.getElementById('hmdMonthlyNet').innerText = '$' + num(monthlyNet);
-  document.getElementById('hmdYearlyNet').innerText = '$' + num(yearlyNet);
-
-  const waBtn = document.getElementById('hmdWaBtn');
-  if (waBtn) {
-    const msg = 'Здравствуйте, NARION! Хочу оставить предварительную заявку на парк Smart HMD (' + daily + ' сеансов/день, ~' + estTables + ' столов, ~$' + num(estCapex) + ' примерный парк, +$' + num(monthlyNet) + '/мес. примерной чистой разницы).';
-    waBtn.href = 'https://wa.me/905467331184?text=' + encodeURIComponent(msg);
-  }
-}
-
-function calcHomeRoi() {
-  const weeklyEl = document.getElementById('homeWeeklySlider');
-  const dmgEl = document.getElementById('homeDamageSlider');
-  if (!weeklyEl || !dmgEl) return;
-
-  const weekly = parseInt(weeklyEl.value, 10) || 7;
-  const includeDmg = parseInt(dmgEl.value, 10) === 1;
-  if (!CSS.supports('accent-color', '#d4af37')) {
-    weeklyEl.style.setProperty('--progress', (((weekly - 1) / (21 - 1)) * 100) + '%');
-    dmgEl.style.setProperty('--progress', (includeDmg ? 100 : 0) + '%');
-  }
-  const num = function (n) { return n.toLocaleString('ru-RU'); };
-  const dec1 = function (n) { return n.toLocaleString('ru-RU', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); };
-  const monthlySessions = Math.round(weekly * 4.33);
-  const yearlySessions = weekly * 52;
-
-  // USD örnek ev seansı: Köz 8 küp ($0,70) + Cezve ($0,10) + 9 g tütün farkı ($0,72, $80/kg) = $1,52
-  // vs Elektrik (~$0,01) + Pil hücresi ($0,03) = $0,04 -> Net $1,48/seans
-  const directMonthlySave = Math.round(monthlySessions * 1.48);
-  // Örnek yanık/ısı kaybı risk payı: 30 seans için ~$10/ay
-  const extraMonthlySave = includeDmg ? Math.round(5 + monthlySessions * 0.17) : 0;
-  const monthlyNet = directMonthlySave + extraMonthlySave;
-  const yearlyNet = monthlyNet * 12;
-
-  const hoursSavedYear = Math.round((yearlySessions * 30) / 60);
-  const coalKgYear = Math.max(1, Math.round(yearlySessions * 0.12));
-  const tobKgYear = dec1((yearlySessions * 9) / 1000);
-
-  const perDayTxt = weekly === 7 ? ' (1 в день)' : (weekly === 14 ? ' (2 в день)' : (weekly === 21 ? ' (3 в день)' : ''));
-  document.getElementById('homeWeeklyLbl').innerText = '' + weekly + ' раз в неделю' + perDayTxt + ' (' + monthlySessions + ' сеансов/мес.)';
-  document.getElementById('homeDamageLbl').innerText = includeDmg ? 'Да (с примерной долей рисков)' : 'Нет (только уголь + плитка + 9 г табака)';
-  document.getElementById('homeDirectSave').innerText = '$' + num(directMonthlySave) + ' / мес.';
-  document.getElementById('homeExtraSave').innerText = '$' + num(extraMonthlySave) + ' / мес.';
-  document.getElementById('homeTimeSave').innerText = hoursSavedYear + ' часа / год (' + Math.max(1, Math.round(hoursSavedYear / 24)) + ' полных дней)';
-  document.getElementById('homeCoalKg').innerText = coalKgYear + ' кг угля + ' + tobKgYear + ' кг табака / год';
-  document.getElementById('homeMonthlyNet').innerText = '$' + num(monthlyNet) + ' / мес.';
-  document.getElementById('homeYearlyNet').innerText = '$' + num(yearlyNet) + ' / год';
-
-  const homeWaBtn = document.getElementById('homeWaBtn');
-  if (homeWaBtn) {
-    const hMsg = 'Здравствуйте, NARION! В примерном домашнем расчёте для ' + weekly + ' сеансов в неделю у меня вышло ~$' + num(yearlyNet) + ' примерной разницы в год и ' + hoursSavedYear + ' ч времени. Хочу узнать о запуске Smart HMD.';
-    homeWaBtn.href = 'https://wa.me/905467331184?text=' + encodeURIComponent(hMsg);
-  }
-}
-calcHmdRoi();
-calcHomeRoi();
+// Maliyet hesapları: ../assets/maliyet.js
 
 // Erişilebilir Sekmeli Rehber (modern-web-guidance: tabs — selection follows focus + beforematch)
 (function () {
@@ -1603,5 +1322,6 @@ calcHomeRoi();
 
 <script src="../assets/menu.js?v=20261205-panel" defer></script>
 <script src="../assets/prices.js?v=20261201-copy" defer></script>
+<script src="../assets/maliyet.js?v=20261215" defer></script>
 </body>
 </html>

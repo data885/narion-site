@@ -663,46 +663,57 @@
 
   <!-- EKONOMİK ANALİZ: MALİYET DÜŞÜRME VE ROI RAPORU -->
   <section class="sec sec-border-bottom" id="maliyet-raporu" style="background:radial-gradient(circle at 80% 30%, rgba(212, 175, 55, 0.06) 0%, transparent 65%)">
+    <style>
+      .pazar-sec{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:22px 0 10px}
+      .pazar-sec button{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;padding:9px 14px;border-radius:999px;border:1px solid rgba(201,169,110,.35);background:rgba(10,10,14,.6);color:var(--text-muted);cursor:pointer;min-height:40px}
+      .pazar-sec button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#0b0b0e;font-weight:700}
+      .pazar-sec button:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px}
+      .pazar-not{font-size:12.5px;color:var(--text-muted);line-height:1.6;max-width:760px;margin:0 auto;text-align:center}
+      .pazar-not b{color:#e2e8f0;font-weight:600}
+    </style>
     <div class="wrap">
       <div class="shead" style="text-align:center;max-width:840px;margin:0 auto 36px">
         <span class="eyebrow" style="justify-content:center">Varsayımlara Dayalı Maliyet Senaryosu</span>
         <h2>Örnek maliyet <br><em>karşılaştırması</em></h2>
-        <p>Hesaplar belirli fiyat ve kullanım varsayımlarına <b>dayanır. Henüz üretilmeyen </b>Smart HMD <b>için gerçekleşmiş tasarruf </b><b>veya kazanç </b>göstermez.</p>
+        <p>Hesaplar seçtiğiniz pazarın kendi elektrik, köz, tütün ve personel fiyatlarına dayanır; kurla çevrilmez. Henüz üretilmeyen Smart HMD için gerçekleşmiş tasarruf veya kazanç göstermez.</p>
+        <div class="pazar-sec" role="group" aria-label="Para birimi ve pazar">
+          <button type="button" data-pazar="TRY" aria-pressed="true">₺ Türkiye</button>
+          <button type="button" data-pazar="AED" aria-pressed="false">AED · BAE</button>
+          <button type="button" data-pazar="SAR" aria-pressed="false">SAR · S. Arabistan</button>
+          <button type="button" data-pazar="RUB" aria-pressed="false">₽ Rusya</button>
+          <button type="button" data-pazar="EUR" aria-pressed="false">€ Almanya</button>
+          <button type="button" data-pazar="USD" aria-pressed="false">$ ABD</button>
+        </div>
+        <p class="pazar-not" aria-live="polite"><b><span data-m="pazar">Türkiye</span></b> için Aralık 2026 örnek fiyatları: ev elektriği <b><span data-m="v_elekEv">₺3,24</span>/kWh</b>, işletme elektriği <b><span data-m="v_elekIs">₺5,00</span>/kWh</b>, köz <b><span data-m="v_kozEv">₺400</span>/kg</b> perakende · <b><span data-m="v_kozIs">₺200</span>/kg</b> toptan, nargile tütünü <b><span data-m="v_tutEv">₺2.200</span>/kg</b> perakende · <b><span data-m="v_tutIs">₺1.600</span>/kg</b> toptan, közcü tam maliyeti <b><span data-m="v_personel">₺45.000</span>/ay</b>, masa başı ekipman varsayımı <b><span data-m="v_masa">₺17.000</span></b>. Kendi faturanızdaki rakamlar farklıysa sonuç da değişir.</p>
         <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px">
           <a class="btn gold sm" href="#ev-maliyet-raporu">Evde Bireysel Kullanıcı Hesabı</a>
           <a class="btn glass sm" href="#kafe-maliyet-raporu" style="border-color:rgba(201,169,110,0.45);color:var(--gold-light)">Kafe &amp; Lounge İşletme Hesabı</a>
-          <a class="btn glass sm" href="#resmi-pdf-raporlar">Kurumsal Filo Teklifi (PDF)</a>
         </div>
       </div>
 
-      <!-- ===================================================================== -->
-      <!-- BÖLÜM A: EVDE BİREYSEL KULLANICILAR İÇİN MALİYET & TASARRUF HESABI    -->
-      <!-- ===================================================================== -->
+      <!-- BÖLÜM A: EV KULLANICISI -->
       <div id="ev-maliyet-raporu" style="margin-bottom:64px;padding:32px;border-radius:20px;border:1px solid rgba(201,169,110,0.32);background:linear-gradient(145deg, rgba(201,169,110,0.07) 0%, rgba(15,15,20,0.92) 100%)">
-        <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:24px">
-          <div>
-            <span class="eyebrow" style="margin-bottom:6px">Ev Kullanıcısı İçin Örnek Senaryo (USD • 0,09 kWh Elektrik + Hedef 13 g Pod)</span>
-            <h3 style="margin:0;font-size:30px">Ev kullanımı için maliyet senaryosu</h3>
-            <p style="font-size:15px;color:#e2e8f0;margin:8px 0 0">Giderleri <b>kendi kullanımınıza </b>göre karşılaştırın. Risk ve ekipman <b>kalemleri </b>varsayımsaldır.</p>
-          </div>
+        <div style="margin-bottom:24px">
+          <span class="eyebrow" style="margin-bottom:6px">Ev Kullanıcısı İçin Örnek Senaryo · Ayda 30 Seans</span>
+          <h3 style="margin:0;font-size:30px">Ev kullanımı için maliyet senaryosu</h3>
+          <p style="font-size:15px;color:#e2e8f0;margin:8px 0 0">Giderleri kendi kullanımınıza göre karşılaştırın. Risk ve ekipman kalemleri varsayımsaldır.</p>
         </div>
 
-        <!-- EV KULLANICISI 4 KPI KARTI -->
         <div class="grid4" style="margin-bottom:32px">
           <div class="card" style="padding:20px;background:rgba(10,10,14,0.8)">
-            <div style="font-family:var(--f-mono);font-size:11px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase">EVDE 100 DK ELEKTRİĞİ</div>
-            <div style="font-family:var(--f-serif);font-size:34px;color:var(--accent-ok);line-height:1.1;margin:8px 0">~$0,01 <span style="font-size:16px">(1 sent)</span></div>
-            <div style="font-size:12.5px;color:var(--text-muted)">Örnek $0,15/kWh konut tarifesiyle 0,09 kWh tam seans şarjı yaklaşık 1 sent.</div>
+            <div style="font-family:var(--f-mono);font-size:11px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase">BİR SEANSLIK ŞARJ</div>
+            <div style="font-family:var(--f-serif);font-size:34px;color:var(--accent-ok);line-height:1.1;margin:8px 0">~<span data-m="ev_sarj_seans">₺0,29</span></div>
+            <div style="font-size:12.5px;color:var(--text-muted)">0,09 kWh tam seans şarjı × <span data-m="v_elekEv">₺3,24</span>/kWh konut tarifesi. Aynı seansta köz <span data-m="ev_koz_seans">₺44,44</span> tutar.</div>
           </div>
           <div class="card" style="padding:20px;background:rgba(10,10,14,0.8)">
-            <div style="font-family:var(--f-mono);font-size:11px;color:#10b981;letter-spacing:0.1em;text-transform:uppercase">LÜLE TÜTÜN TASARRUFU</div>
-            <div style="font-family:var(--f-serif);font-size:34px;color:#10b981;line-height:1.1;margin:8px 0">-9 g <span style="font-size:16px">(Hedef)</span></div>
-            <div style="font-size:12.5px;color:var(--text-muted)">22 g yerine hedef 13 g pod dolumuyla örnek hesapta ayda 270 g (~$21,60, $80/kg perakende varsayımı) daha az tütün.</div>
+            <div style="font-family:var(--f-mono);font-size:11px;color:#10b981;letter-spacing:0.1em;text-transform:uppercase">TÜTÜN FARKI (HEDEF)</div>
+            <div style="font-family:var(--f-serif);font-size:34px;color:#10b981;line-height:1.1;margin:8px 0">−9 g <span style="font-size:16px">/ seans</span></div>
+            <div style="font-size:12.5px;color:var(--text-muted)">22 g yerine hedef 13 g pod: ayda 270 g, yani <span data-m="ev_tut_fark">+₺594</span> daha az tütün (<span data-m="v_tutEv">₺2.200</span>/kg perakende).</div>
           </div>
           <div class="card" style="padding:20px;background:rgba(10,10,14,0.8)">
-            <div style="font-family:var(--f-mono);font-size:11px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase">YILLIK EV NET KAZANCI</div>
-            <div style="font-family:var(--f-serif);font-size:34px;color:var(--gold-light);line-height:1.1;margin:8px 0">+$648</div>
-            <div style="font-size:12.5px;color:var(--text-muted)">Ayda 30 seans örneğinde köz, tütün ve risk payı farkının yıllık toplamı (örnek varsayım).</div>
+            <div style="font-family:var(--f-mono);font-size:11px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase">YILLIK ÖRNEK FARK</div>
+            <div style="font-family:var(--f-serif);font-size:34px;color:var(--gold-light);line-height:1.1;margin:8px 0"><span data-m="ev_net_yil">+₺26.865</span></div>
+            <div style="font-size:12.5px;color:var(--text-muted)">Ayda 30 seansta köz, cezve, tütün ve risk payı farkının yıllık toplamı; pil payı düşülmüştür.</div>
           </div>
           <div class="card" style="padding:20px;background:rgba(10,10,14,0.8)">
             <div style="font-family:var(--f-mono);font-size:11px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase">EV &amp; SALON GÜVENLİĞİ</div>
@@ -711,336 +722,155 @@
           </div>
         </div>
 
-        <!-- TABLO: EV KULLANICISI 5 KALEMDE AYLIK & SEANS BAŞI GİDER KARŞILAŞTIRMASI -->
         <div style="margin-bottom:32px">
-          <h4 style="margin:0 0 12px;font-size:19px">Evde Günde 1 Nargile (Ayda 30 Seans) İçen Bireysel Kullanıcı İçin Örnek Gider Karşılaştırması (USD)</h4>
+          <h4 style="margin:0 0 12px;font-size:19px">Evde günde 1 nargile (ayda 30 seans) için örnek gider karşılaştırması</h4>
           <div tabindex="0" role="region" aria-labelledby="cap-ev-maliyet" class="tablo-kaydir rtable-wrap">
-            <table class="luxe-table" style="--label-2:'Evde Kömürlü Lüle (22g)';--label-3:'Evde NARION Smart HMD (13g)';--label-4:'Ev Kullanıcısı Kazanımı'">
-              <caption id="cap-ev-maliyet" class="sr-only">Evde Bireysel Kullanıcı Aylık Gider ve Tütün Gramaj Karşılaştırma Tablosu</caption>
-              <thead>
-                <tr>
-                  <th>Ev Gider Kalemi (Ayda 30 Seans)</th>
-                  <th>Evde Kömürlü Lüle (22g)</th>
-                  <th>Evde NARION Smart HMD (13g)</th>
-                  <th>Ev Kullanıcısı Net Avantajı</th>
-                </tr>
-              </thead>
+            <table class="luxe-table" style="--label-2:'Evde Kömürlü Lüle (22g)';--label-3:'Evde Smart HMD (13g)';--label-4:'Aylık Fark'">
+              <caption id="cap-ev-maliyet" class="sr-only">Evde bireysel kullanıcı aylık gider karşılaştırması</caption>
+              <thead><tr><th>Ev Gider Kalemi (Ayda 30 Seans)</th><th>Evde Kömürlü Lüle (22g)</th><th>Evde Smart HMD (13g)</th><th>Aylık Fark</th></tr></thead>
               <tbody>
-                <tr>
-                  <th scope="row">1. Perakende Kömür (8 Küp) vs Ev Elektriği</th>
-                  <td style="color:#e06c75">$21,00 / Ay ($0,70/seans)</td>
-                  <td style="color:var(--accent-ok);font-weight:700">$0,30 / Ay ($0,01/seans)</td>
-                  <td><strong>+$20,70/ay</strong> Perakende Hindistan cevizi közü yerine seans başı 0,09 kWh (~$0,01) elektrik.</td>
-                </tr>
-                <tr>
-                  <th scope="row">2. Köz Cezvesi Elektriği (2 Kez Yakma)</th>
-                  <td style="color:#e06c75">$3,00 / Ay ($0,10/seans)</td>
-                  <td style="color:var(--accent-ok);font-weight:700">$0 / Ay</td>
-                  <td><strong>+$3,00/ay</strong> Her seansta 2 kez çalışan 1000W köz cezvesi elektriği ve cezve yenileme biter.</td>
-                </tr>
-                <tr>
-                  <th scope="row">3. Lüle Yaprak Tütün Dolumu ($80/kg Perakende, Örnek)</th>
-                  <td style="color:#e06c75">$52,80 / Ay (22g = 660g/ay)</td>
-                  <td style="color:#10b981;font-weight:700">$31,20 / Ay (13g = 390g/ay)</td>
-                  <td><strong>+$21,60/ay</strong> Klasik lülede 22 g, hedef 13 g pod: örnek hesapta ayda 270 g daha az tütün.</td>
-                </tr>
-                <tr>
-                  <th scope="row">4. Salon Halısı Yanık Riski &amp; Kışın Kombi Kaybı</th>
-                  <td style="color:#e06c75">$10 / Ay</td>
-                  <td style="color:var(--accent-ok);font-weight:700">$0 / Ay (Közsüz Isıtma Hedefi)</td>
-                  <td><strong>+$10/ay</strong> Yanık riski ve havalandırma kaybı için örnek risk payı; her evde farklıdır.</td>
-                </tr>
-                <tr>
-                  <th scope="row">5. 800 Çevrim Batarya Hücre Payı</th>
-                  <td>$0 / Ay</td>
-                  <td>$0,90 / Ay ($0,03/seans)</td>
-                  <td><strong>-$0,90/ay</strong> Değiştirilebilir Yüksek Kapasiteli batarya kartuşunun uzun ömürlü çevrim payı.</td>
-                </tr>
-                <tr class="total-row">
-                  <th scope="row">EV KULLANICISI AYLIK TOPLAM</th>
-                  <td style="color:#e06c75;font-weight:700">$86,80 / Ay</td>
-                  <td style="color:var(--accent-ok);font-weight:700">$32,40 / Ay (Tütün+Şarj+Pil)</td>
-                  <td><strong>ÖRNEKTE EVDE AYDA ~+$54, YILDA ~+$648 NET FARK</strong></td>
-                </tr>
+                <tr><th scope="row">1. Köz (8 küp) vs şarj elektriği</th><td style="color:#e06c75"><span data-m="ev_koz">₺1.333</span></td><td style="color:var(--accent-ok);font-weight:700"><span data-m="ev_sarj">₺8,75</span></td><td><strong><span data-m="ev_koz_fark">+₺1.325</span></strong> · köz <span data-m="v_kozEv">₺400</span>/kg, şarj 0,09 kWh/seans</td></tr>
+                <tr><th scope="row">2. Köz cezvesi elektriği</th><td style="color:#e06c75"><span data-m="ev_cezve">₺65,12</span></td><td style="color:var(--accent-ok);font-weight:700">0</td><td><strong>+<span data-m="ev_cezve">₺65,12</span></strong> · 1000 W cezve, seansta ~0,67 kWh</td></tr>
+                <tr><th scope="row">3. Nargile tütünü (22 g vs 13 g)</th><td style="color:#e06c75"><span data-m="ev_tutK">₺1.452</span></td><td style="color:#10b981;font-weight:700"><span data-m="ev_tutH">₺858</span></td><td><strong><span data-m="ev_tut_fark">+₺594</span></strong> · ayda 270 g daha az; 13 g hedef değerdir</td></tr>
+                <tr><th scope="row">4. Halı yanığı ve havalandırma kaybı payı</th><td style="color:#e06c75"><span data-m="ev_risk">₺300</span></td><td style="color:var(--accent-ok);font-weight:700">0</td><td><strong>+<span data-m="ev_risk">₺300</span></strong> · örnek risk payı; her evde farklıdır</td></tr>
+                <tr><th scope="row">5. Batarya çevrim payı</th><td>0</td><td><span data-m="ev_pil">₺45,00</span></td><td><strong><span data-m="ev_pil_fark">−₺45,00</span></strong> · 800 çevrimlik kartuşun seans başı payı</td></tr>
+                <tr class="total-row"><th scope="row">AYLIK TOPLAM</th><td style="color:#e06c75;font-weight:700"><span data-m="ev_topK">₺3.150</span></td><td style="color:var(--accent-ok);font-weight:700"><span data-m="ev_topH">₺912</span></td><td><strong>ÖRNEKTE AYDA <span data-m="ev_net_ay">+₺2.239</span>, YILDA <span data-m="ev_net_yil">+₺26.865</span></strong></td></tr>
               </tbody>
             </table>
           </div>
         </div>
 
-        <!-- CANLI EV KULLANICISI TASARRUF SİMÜLATÖRÜ -->
         <div class="calc roi-sim" style="margin-bottom:0;background:rgba(10,10,14,0.9)">
           <div class="in">
-            <span class="eyebrow" style="margin-bottom:8px">Canlı Ev Kullanıcısı Simülatörü (USD • ~$0,01 Elektrik + Hedef 13 g Pod)</span>
-            <h4 style="margin:0 0 16px;font-size:20px">Evde Kendi İçim Sıklığınıza Göre Tasarrufunuzu Hesaplayın</h4>
-
+            <span class="eyebrow" style="margin-bottom:8px">Ev Kullanıcısı Hesaplayıcısı · <span data-m="pazar">Türkiye</span></span>
+            <h4 style="margin:0 0 16px;font-size:20px">Kendi içim sıklığınıza göre hesaplayın</h4>
             <div class="field">
-              <label for="homeWeeklySlider"><span>Haftada Evde Kaç Kez Nargile İçiyorsunuz?</span> <b id="homeWeeklyLbl">Haftada 7 Kez (Günde 1) (30 Seans/Ay)</b></label>
+              <label for="homeWeeklySlider"><span>Haftada evde kaç kez nargile içiyorsunuz?</span> <b id="homeWeeklyLbl">Haftada 7 Kez (Günde 1) (30 Seans/Ay)</b></label>
               <input type="range" id="homeWeeklySlider" min="1" max="21" step="1" value="7" oninput="calcHomeRoi()">
             </div>
-
             <div class="field">
-              <label for="homeDamageSlider"><span>Ev Halı/Koltuk Yanık &amp; Kışın Kombi Isı Kaybı Hesaba Katılsın mı?</span> <b id="homeDamageLbl">Evet (Örnek Risk Payı Dahil)</b></label>
+              <label for="homeDamageSlider"><span>Halı yanığı ve ısı kaybı payı hesaba katılsın mı?</span> <b id="homeDamageLbl">Evet (Örnek Risk Payı Dahil)</b></label>
               <input type="range" id="homeDamageSlider" min="0" max="1" step="1" value="1" oninput="calcHomeRoi()">
             </div>
-
             <div style="font-size:13.5px;color:var(--text-muted);line-height:1.75;border-top:1px solid var(--line);padding-top:14px">
-              <div style="display:flex;justify-content:space-between;margin-bottom:5px">
-                <span>Aylık Kömür + Cezve + 9g Tütün Gramaj Tasarrufu:</span>
-                <strong id="homeDirectSave" style="color:var(--gold-light)">$44 / Ay</strong>
-              </div>
-              <div style="display:flex;justify-content:space-between;margin-bottom:5px">
-                <span>Aylık Örnek Yanık &amp; Isı Kaybı Risk Payı:</span>
-                <strong id="homeExtraSave" style="color:var(--accent-ok)">$10 / Ay</strong>
-              </div>
-              <div style="display:flex;justify-content:space-between;margin-bottom:5px">
-                <span>Yılda Mutfakta Köz Beklemekten Kurtarılan Zaman:</span>
-                <strong id="homeTimeSave" style="color:#fff">182 Saat / Yıl (8 Tam Gün)</strong>
-              </div>
-              <div style="display:flex;justify-content:space-between;padding-top:6px;border-top:1px dashed var(--line)">
-                <span>Yılda Tasarruf Edilen Kömür + Yaprak Tütün:</span>
-                <strong id="homeCoalKg" style="color:var(--gold)">44 kg Köz + 3,3 kg Tütün / Yıl</strong>
-              </div>
+              <div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:5px"><span>Köz + cezve + tütün farkı (pil payı düşülmüş):</span><strong id="homeDirectSave" style="color:var(--gold-light)">—</strong></div>
+              <div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:5px"><span>Örnek yanık ve ısı kaybı payı:</span><strong id="homeExtraSave" style="color:var(--accent-ok)">—</strong></div>
+              <div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:5px"><span>Köz beklemeden kurtulan zaman:</span><strong id="homeTimeSave" style="color:#fff">—</strong></div>
+              <div style="display:flex;justify-content:space-between;gap:12px;padding-top:6px;border-top:1px dashed var(--line)"><span>Yılda daha az köz ve tütün:</span><strong id="homeCoalKg" style="color:var(--gold)">—</strong></div>
             </div>
           </div>
-
           <div class="out">
-            <div>
-              <small>Evde Cebinizde Kalan Aylık Net Para</small>
-              <b id="homeMonthlyNet">$54 / Ay</b>
-            </div>
-            <div class="line">
-              <small>Evde 1 Yılda Cebinizde Kalan Net Tasarruf</small>
-              <b id="homeYearlyNet" style="font-size:36px;color:var(--accent-ok)">$648 / Yıl</b>
-            </div>
+            <div><small>Aylık örnek fark</small><b id="homeMonthlyNet"><span data-m="ev_net_ay">+₺2.239</span></b></div>
+            <div class="line"><small>Yıllık örnek fark</small><b id="homeYearlyNet" style="font-size:36px;color:var(--accent-ok)"><span data-m="ev_net_yil">+₺26.865</span></b></div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
-              <a class="btn gold sm" style="flex:1" id="homeWaBtn" href="https://wa.me/905467331184" target="_blank" rel="noopener">Bu Hesabı WhatsApp'tan Gönder (0546 733 1184) →</a>
+              <a class="btn gold sm" style="flex:1" id="homeWaBtn" href="https://wa.me/905467331184" target="_blank" rel="noopener">Bu Hesabı WhatsApp'tan Gönder →</a>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- ===================================================================== -->
-      <!-- BÖLÜM B: TİCARİ İŞLETME (KAFE & LOUNGE) MALİYET & ROI RAPORU          -->
-      <!-- ===================================================================== -->
+      <!-- BÖLÜM B: KAFE & LOUNGE -->
       <div id="kafe-maliyet-raporu" style="margin-bottom:18px">
-        <span class="eyebrow" style="margin-bottom:6px">İhracat Pazarlarında Örnek Lounge Senaryosu (USD • Fiyat ve Ödeme Koşulları Lansmanda)</span>
+        <span class="eyebrow" style="margin-bottom:6px">Örnek Lounge Senaryosu · 30 Masa, Günde 100 Seans, 2 Közcü</span>
         <h3 style="margin:0 0 20px;font-size:26px">İşletmeler için maliyet senaryosu</h3>
       </div>
 
-      <!-- 4 DEV ÇARPICI FİNANSAL & GRAMAJ KPI KARTI -->
       <div class="grid4" style="margin-bottom:44px">
         <div class="card card-gold" style="padding:26px;border-width:2px">
-          <div style="font-family:var(--f-mono);font-size:11.5px;color:var(--accent-ok);letter-spacing:0.1em;text-transform:uppercase;font-weight:700">ÖRNEK ENERJİ GİDERİ FARKI</div>
-          <div style="font-family:var(--f-serif);font-size:clamp(28px,4vw,38px);color:var(--accent-ok);line-height:1.08;margin:10px 0;font-weight:800">+$2.250<span style="font-size:17px">/Ay</span></div>
-          <div style="font-size:13.5px;color:var(--text-muted)">Seans başı 8,5 küp köz ($0,55) + ocak ($0,06) + yanık/HVAC payı ($0,15) yerine ~0,09 kWh elektrik (~$0,01). Örnek hesapta enerji gideri ~%98 düşük.</div>
+          <div style="font-family:var(--f-mono);font-size:11.5px;color:var(--accent-ok);letter-spacing:0.1em;text-transform:uppercase;font-weight:700">ENERJİ GİDERİ FARKI</div>
+          <div style="font-family:var(--f-serif);font-size:clamp(26px,3.6vw,36px);color:var(--accent-ok);line-height:1.08;margin:10px 0;font-weight:800"><span data-m="lo_enerji_fark">+₺94.983</span><span style="font-size:16px">/Ay</span></div>
+          <div style="font-size:13.5px;color:var(--text-muted)">Köz (<span data-m="s_koz">₺23,61</span>/seans) + ocak (<span data-m="s_ocak">₺2,50</span>) + yanık/havalandırma payı yerine ~0,09 kWh elektrik (<span data-m="s_elek">₺0,45</span>).</div>
         </div>
         <div class="card card-gold" style="padding:26px;border-width:2px;border-color:#10b981">
-          <div style="font-family:var(--f-mono);font-size:11.5px;color:#10b981;letter-spacing:0.1em;text-transform:uppercase;font-weight:700">HEDEF 13 G POD · TÜTÜN FARKI</div>
-          <div style="font-family:var(--f-serif);font-size:clamp(28px,4vw,38px);color:#10b981;line-height:1.08;margin:10px 0;font-weight:800">+$1.620<span style="font-size:17px">/Ay</span></div>
-          <div style="font-size:13.5px;color:var(--text-muted)">Klasik lülede 22 g, Smart HMD pod hedefi 13 g. Örnek hesapta seans başı 9 g ($60/kg ile ~$0,54), ayda 27 kg fark.</div>
+          <div style="font-family:var(--f-mono);font-size:11.5px;color:#10b981;letter-spacing:0.1em;text-transform:uppercase;font-weight:700">HEDEF 13 G POD · TÜTÜN</div>
+          <div style="font-family:var(--f-serif);font-size:clamp(26px,3.6vw,36px);color:#10b981;line-height:1.08;margin:10px 0;font-weight:800"><span data-m="lo_tut_fark">+₺43.200</span><span style="font-size:16px">/Ay</span></div>
+          <div style="font-size:13.5px;color:var(--text-muted)">Seans başı 9 g (<span data-m="s_tut_fark">₺14,40</span>) fark, ayda 27 kg; <span data-m="v_tutIs">₺1.600</span>/kg toptan fiyatla.</div>
         </div>
         <div class="card card-gold" style="padding:26px;border-width:2px">
-          <div style="font-family:var(--f-mono);font-size:11.5px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;font-weight:700">ÖRNEK İŞ GÜCÜ FARKI (%50)</div>
-          <div style="font-family:var(--f-serif);font-size:clamp(28px,4vw,38px);color:var(--gold-light);line-height:1.08;margin:10px 0;font-weight:800">+$1.200<span style="font-size:17px">/Ay</span></div>
-          <div style="font-size:13.5px;color:var(--text-muted)">2 közcü × $1.200/ay tam maliyet; şarj rotasyonu ve pod yıkama için %50 düşülerek örnek net fark.</div>
+          <div style="font-family:var(--f-mono);font-size:11.5px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;font-weight:700">İŞ GÜCÜ FARKI (%50)</div>
+          <div style="font-family:var(--f-serif);font-size:clamp(26px,3.6vw,36px);color:var(--gold-light);line-height:1.08;margin:10px 0;font-weight:800"><span data-m="lo_is_fark">+₺45.000</span><span style="font-size:16px">/Ay</span></div>
+          <div style="font-size:13.5px;color:var(--text-muted)">2 közcü × <span data-m="v_personel">₺45.000</span> tam maliyet; şarj rotasyonu ve pod yıkama için yarısı düşülmüştür.</div>
         </div>
         <div class="card card-gold" style="padding:26px;border-width:2px">
-          <div style="font-family:var(--f-mono);font-size:11.5px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;font-weight:700">YIPRANMA DÜŞÜLMÜŞ ÖRNEK NET FARK</div>
-          <div style="font-family:var(--f-serif);font-size:clamp(28px,4vw,38px);color:#fff;line-height:1.08;margin:10px 0;font-weight:800">+$4.880<span style="font-size:17px">/Ay</span></div>
-          <div style="font-size:13.5px;color:var(--text-muted)">$2.250 + $1.620 + $1.200 − $190 pil ve yıpranma payı = +$4.880/ay. Yılda +$58.560 örnek net fark (~$12.000 örnek filo yatırımı, ~2,5 ayda geri dönüş).</div>
+          <div style="font-family:var(--f-mono);font-size:11.5px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;font-weight:700">YIPRANMA SONRASI NET</div>
+          <div style="font-family:var(--f-serif);font-size:clamp(26px,3.6vw,36px);color:#fff;line-height:1.08;margin:10px 0;font-weight:800"><span data-m="lo_net_ay">+₺174.433</span><span style="font-size:16px">/Ay</span></div>
+          <div style="font-size:13.5px;color:var(--text-muted)">Pil ve yıpranma payı (<span data-m="lo_pilyip">−₺8.750</span>) düşülmüş. Yılda <span data-m="lo_net_yil">+₺2.093.200</span>; <span data-m="lo_capex">₺510.000</span> örnek filo yatırımı ~<span data-m="lo_geri">2,9</span> ayda karşılanır.</div>
         </div>
       </div>
 
-      <!-- TABLO 1: 1 SEANSLIK ÖRNEK ELEKTRİK, KÖZ VE TÜTÜN GRAMAJ MATEMATİĞİ -->
       <div style="margin-bottom:44px">
         <h3 style="margin-bottom:10px;font-size:22px">Seans başına örnek gider hesabı</h3>
-        <p style="font-size:14px;color:var(--text-muted);margin-bottom:16px">Elektrik, <b>kömür ve tütün </b>bedelleri örnek <b>varsayımlardır. Gerçek </b>sonuçlar <b>ürün </b>testine <b>ve </b>işletme <b></b>koşullarına bağlıdır.</p>
+        <p style="font-size:14px;color:var(--text-muted);margin-bottom:16px">Elektrik, köz ve tütün bedelleri seçili pazarın toptan fiyatlarıdır. Gerçek sonuçlar ürün testine ve işletme koşullarına bağlıdır.</p>
         <div tabindex="0" role="region" aria-labelledby="cap-seans-maliyet" class="tablo-kaydir rtable-wrap">
-          <table class="luxe-table" style="--label-2:'Geleneksel Kömürlü Lüle (22g)';--label-3:'NARION Smart HMD (13g Pod)';--label-4:'Fiziksel &amp; Ticari Gerçek'">
-            <caption id="cap-seans-maliyet" class="sr-only">Bir Seanslık Elektrik, Köz ve Tütün Gramaj Karşılaştırma Tablosu</caption>
-            <thead>
-              <tr>
-                <th>Seans Maliyet Kalemi (95–105 Dk)</th>
-                <th>Geleneksel Kömürlü Lüle (22g)</th>
-                <th>NARION Smart HMD (13g Pod)</th>
-                <th>Örnek Hesap Varsayımları</th>
-              </tr>
-            </thead>
+          <table class="luxe-table" style="--label-2:'Kömürlü Lüle (22g)';--label-3:'Smart HMD (13g Pod)';--label-4:'Varsayım'">
+            <caption id="cap-seans-maliyet" class="sr-only">Bir seanslık elektrik, köz ve tütün karşılaştırması</caption>
+            <thead><tr><th>Seans Kalemi (95–105 Dk)</th><th>Kömürlü Lüle (22g)</th><th>Smart HMD (13g Pod)</th><th>Varsayım</th></tr></thead>
             <tbody>
-              <tr>
-                <th scope="row">1. Isı Enerjisi (Köz vs Şebeke Elektriği)</th>
-                <td style="color:#e06c75">$0,55 (8,5 Küp Hindistan Cevizi Közü)</td>
-                <td style="color:var(--accent-ok);font-weight:700">~$0,01 (0,09 kWh Elektrik)</td>
-                <td>72 Wh batarya ÷ %82 şarj verimi ≈ 0,088 kWh; örnek $0,12/kWh tarifeyle ≈ $0,01. Örnek hesapta enerji gideri ~%98 düşük (köz + ocak $0,61 → ~$0,01).</td>
-              </tr>
-              <tr>
-                <th scope="row">2. Sanayi Köz Ocağı Elektriği</th>
-                <td style="color:#e06c75">$0,06 (2,5–3 kW Ocak Payı)</td>
-                <td style="color:var(--accent-ok);font-weight:700">$0,00 (Köz Ocağı Yok)</td>
-                <td>Günde 12 saat çalışan sanayi tipi köz ocağının seans başı elektrik yükü tamamen kalkar.</td>
-              </tr>
-              <tr>
-                <th scope="row">3. Lüle Yaprak Tütün Dolumu (Gramaj)</th>
-                <td style="color:#e06c75">$1,32 (22 Gram × $0,06/g)</td>
-                <td style="color:#10b981;font-weight:700">$0,78 (Hedef 13 Gram × $0,06/g)</td>
-                <td><b>Örnek hesapta seans başı 9 g (~$0,54) tütün farkı.</b> 13 g pod dolumu hedeftir; gerçek değer ürün testleriyle netleşecek.</td>
-              </tr>
-              <tr>
-                <th scope="row">4. 800 Çevrim Pil &amp; %10 Ekipman Yıpranma</th>
-                <td>$0,00</td>
-                <td>$0,06 ($0,03 Pil + $0,03 Yıpranma)</td>
-                <td>Pil hücresi çevrim payı ($0,03) ve yıllık %10 filo yıpranma rezervi (~$0,03) örnek hesaba dahildir.</td>
-              </tr>
-              <tr class="total-row">
-                <th scope="row">LÜLE + ENERJİ SEANS TOPLAMI</th>
-                <td style="color:#e06c75;font-weight:700">$1,93 / Seans</td>
-                <td style="color:var(--accent-ok);font-weight:700">$0,85 / Seans</td>
-                <td><strong>ÖRNEK HESAPTA SEANS BAŞI +$1,08 FARK (MALZEME GİDERİ ~%56 DÜŞÜK)</strong></td>
-              </tr>
+              <tr><th scope="row">1. Isı enerjisi</th><td style="color:#e06c75"><span data-m="s_koz">₺23,61</span> (8,5 küp köz)</td><td style="color:var(--accent-ok);font-weight:700"><span data-m="s_elek">₺0,45</span> (0,09 kWh)</td><td>Köz <span data-m="v_kozIs">₺200</span>/kg toptan; elektrik <span data-m="v_elekIs">₺5,00</span>/kWh işletme tarifesi.</td></tr>
+              <tr><th scope="row">2. Köz ocağı elektriği</th><td style="color:#e06c75"><span data-m="s_ocak">₺2,50</span></td><td style="color:var(--accent-ok);font-weight:700">0</td><td>Sanayi tipi ocağın seans başı ~0,5 kWh payı.</td></tr>
+              <tr><th scope="row">3. Nargile tütünü</th><td style="color:#e06c75"><span data-m="s_tutK">₺35,20</span> (22 g)</td><td style="color:#10b981;font-weight:700"><span data-m="s_tutH">₺20,80</span> (13 g hedef)</td><td><span data-m="v_tutIs">₺1.600</span>/kg toptan. 13 g pod dolumu hedeftir, testle netleşecek.</td></tr>
+              <tr><th scope="row">4. Pil + %10 ekipman yıpranması</th><td>0</td><td><span data-m="s_pilyip">₺2,92</span></td><td>Batarya çevrim payı ve yıllık %10 filo yıpranma rezervi.</td></tr>
+              <tr class="total-row"><th scope="row">SEANS TOPLAMI</th><td style="color:#e06c75;font-weight:700"><span data-m="s_topK">₺61,31</span></td><td style="color:var(--accent-ok);font-weight:700"><span data-m="s_topH">₺24,17</span></td><td><strong>ÖRNEKTE SEANS BAŞI <span data-m="s_fark">+₺37,14</span> FARK (MALZEME GİDERİ ~%<span data-m="s_yuzde">61</span> DÜŞÜK)</strong></td></tr>
             </tbody>
           </table>
         </div>
       </div>
 
-      <!-- TABLO 2: TİCARİ İŞLETME (LOUNGE & KAFE) AYLIK 6 KALEMLİ GİDER TABLOSU -->
       <div style="margin-bottom:48px">
         <h3 style="margin-bottom:10px;font-size:22px">Örnek aylık işletme karşılaştırması</h3>
-        <p style="font-size:14px;color:var(--text-muted);margin-bottom:16px"><b>Tablo, </b>günlük 100 seans varsayımıyla hazırlanmıştır. <b>Personel ve </b>risk maliyetleri her işletmede farklıdır.</p>
+        <p style="font-size:14px;color:var(--text-muted);margin-bottom:16px">Günde 100 seans (ayda 3.000) varsayımıyla. Personel ve risk maliyetleri her işletmede farklıdır.</p>
         <div tabindex="0" role="region" aria-labelledby="cap-aylik-maliyet" class="tablo-kaydir rtable-wrap">
-          <table class="luxe-table" style="--label-2:'Kömürlü Kafe (Aylık)';--label-3:'NARION Kafe (Aylık)';--label-4:'Aylık Net İşletme Avantajı'">
-            <caption id="cap-aylik-maliyet" class="sr-only">Ticari İşletme Aylık Köz, Tütün ve İş Gücü Karşılaştırma Tablosu</caption>
-            <thead>
-              <tr>
-                <th>Operasyon &amp; Reçete Kalemi</th>
-                <th>Kömürlü Kafe (Aylık)</th>
-                <th>NARION Kafe (Aylık)</th>
-                <th>Aylık Net İşletme Avantajı</th>
-              </tr>
-            </thead>
+          <table class="luxe-table" style="--label-2:'Kömürlü Kafe (Aylık)';--label-3:'Smart HMD Kafe (Aylık)';--label-4:'Aylık Fark'">
+            <caption id="cap-aylik-maliyet" class="sr-only">Ticari işletme aylık köz, tütün ve iş gücü karşılaştırması</caption>
+            <thead><tr><th>Operasyon Kalemi</th><th>Kömürlü Kafe (Aylık)</th><th>Smart HMD Kafe (Aylık)</th><th>Aylık Fark</th></tr></thead>
             <tbody>
-              <tr>
-                <th scope="row">1. Köz (8,5 Küp) vs Şebeke Elektriği (0,09 kWh)</th>
-                <td style="color:#e06c75">$1.650 (375 kg Köz)</td>
-                <td style="color:var(--accent-ok);font-weight:700">~$30 (270 kWh Elektrik)</td>
-                <td><strong>+$1.620/ay</strong> örnek enerji farkı (örnek hesapta ~%98 düşük • yılda ~4,5 ton daha az kömür).</td>
-              </tr>
-              <tr>
-                <th scope="row">2. Yaprak Tütün Tüketimi (22 g vs 13 g Pod)</th>
-                <td style="color:#e06c75">$3.960 (66 kg Tütün)</td>
-                <td style="color:#10b981;font-weight:700">$2.340 (39 kg Tütün)</td>
-                <td><strong>+$1.620/ay</strong> Hedef 13 g pod ile örnek hesapta ayda 27 kg, yılda 324 kg daha az tütün ($60/kg toptan varsayımı).</td>
-              </tr>
-              <tr>
-                <th scope="row">3. Sanayi Tipi Köz Ocağı Elektriği</th>
-                <td style="color:#e06c75">$180</td>
-                <td style="color:var(--accent-ok);font-weight:700">$0</td>
-                <td><strong>+$180/ay</strong> Sanayi tipi köz ocakları tamamen kalkar.</td>
-              </tr>
-              <tr>
-                <th scope="row">4. Közcü &amp; Hazırlık İş Gücü (x2 Vardiya)</th>
-                <td style="color:#e06c75">$2.400 (2 Közcü, Tam Maliyet)</td>
-                <td style="color:var(--gold-light);font-weight:700">$1.200 (%50 Şarj &amp; Pod Yıkama)</td>
-                <td><strong>+$1.200/ay net</strong> Kartuş rotasyonu ve hazne yıkama mesaisi düşülmüş net 1 vardiya kazancı.</td>
-              </tr>
-              <tr>
-                <th scope="row">5. Masa/Halı Yanığı &amp; Havalandırma (HVAC)</th>
-                <td style="color:#e06c75">$450</td>
-                <td style="color:var(--accent-ok);font-weight:700">$0</td>
-                <td><strong>+$450/ay</strong> Seans başı $0,15 örnek yanık/HVAC payı; açık köz olmadığından yanık riskinin ve egzoz/iklimlendirme yükünün azalması hedeflenir.</td>
-              </tr>
-              <tr>
-                <th scope="row">6. 800 Çevrim Pil + Yıllık %10 Ekipman Yıpranma</th>
-                <td>$0</td>
-                <td style="color:#f59e0b;font-weight:700">$190</td>
-                <td><strong>-$190/ay</strong> Batarya hücre payı ($90) + %10 yıllık filo yıpranma rezervi ($100).</td>
-              </tr>
-              <tr class="total-row">
-                <th scope="row">TOPLAM AYLIK REÇETE + OPERASYON</th>
-                <td style="color:#e06c75;font-weight:700">$8.640 / Ay</td>
-                <td style="color:var(--accent-ok);font-weight:700">$3.760 / Ay</td>
-                <td><strong>ÖRNEKTE AYDA +$4.880 NET FARK (~$12.000 FİLO → ~2,5 AYDA GERİ DÖNÜŞ)</strong></td>
-              </tr>
+              <tr><th scope="row">1. Köz vs şebeke elektriği</th><td style="color:#e06c75"><span data-m="a_koz">₺70.833</span> (~354 kg köz)</td><td style="color:var(--accent-ok);font-weight:700"><span data-m="a_elek">₺1.350</span> (270 kWh)</td><td><strong><span data-m="a_koz_fark">+₺69.483</span></strong></td></tr>
+              <tr><th scope="row">2. Nargile tütünü (22 g vs 13 g)</th><td style="color:#e06c75"><span data-m="a_tutK">₺105.600</span> (66 kg)</td><td style="color:#10b981;font-weight:700"><span data-m="a_tutH">₺62.400</span> (39 kg)</td><td><strong><span data-m="lo_tut_fark">+₺43.200</span></strong> · ayda 27 kg daha az</td></tr>
+              <tr><th scope="row">3. Köz ocağı elektriği</th><td style="color:#e06c75"><span data-m="a_ocak">₺7.500</span></td><td style="color:var(--accent-ok);font-weight:700">0</td><td><strong>+<span data-m="a_ocak">₺7.500</span></strong></td></tr>
+              <tr><th scope="row">4. Közcü iş gücü (2 kişi)</th><td style="color:#e06c75"><span data-m="a_isK">₺90.000</span></td><td style="color:var(--gold-light);font-weight:700"><span data-m="a_isH">₺45.000</span> (şarj &amp; pod yıkama)</td><td><strong><span data-m="lo_is_fark">+₺45.000</span></strong></td></tr>
+              <tr><th scope="row">5. Masa/halı yanığı ve havalandırma payı</th><td style="color:#e06c75"><span data-m="a_risk">₺18.000</span></td><td style="color:var(--accent-ok);font-weight:700">0</td><td><strong>+<span data-m="a_risk">₺18.000</span></strong> · örnek pay</td></tr>
+              <tr><th scope="row">6. Pil + yıllık %10 ekipman yıpranması</th><td>0</td><td style="color:#f59e0b;font-weight:700"><span data-m="a_pil">₺4.500</span> + <span data-m="a_yip">₺4.250</span></td><td><strong><span data-m="lo_pilyip">−₺8.750</span></strong></td></tr>
+              <tr class="total-row"><th scope="row">AYLIK TOPLAM</th><td style="color:#e06c75;font-weight:700"><span data-m="a_topK">₺291.933</span></td><td style="color:var(--accent-ok);font-weight:700"><span data-m="a_topH">₺117.500</span></td><td><strong>ÖRNEKTE AYDA <span data-m="lo_net_ay">+₺174.433</span> NET FARK · <span data-m="lo_capex">₺510.000</span> FİLO → ~<span data-m="lo_geri">2,9</span> AYDA GERİ DÖNÜŞ</strong></td></tr>
             </tbody>
           </table>
         </div>
       </div>
 
-      <!-- CANLI İNTERAKTİF KAFE TASARRUF SİMÜLATÖRÜ -->
       <div class="calc roi-sim" style="margin-bottom:40px">
         <div class="in">
-          <span class="eyebrow" style="margin-bottom:10px">Canlı Lounge Simülatörü (USD • 0,09 kWh Elektrik + Hedef 13 g Pod)</span>
+          <span class="eyebrow" style="margin-bottom:10px">Lounge Hesaplayıcısı · <span data-m="pazar">Türkiye</span></span>
           <h3 style="margin-bottom:18px;font-size:22px">Varsayımları kendi işletmenize göre değiştirin</h3>
-
           <div class="field">
-            <label for="hmdDailySlider"><span>Günlük Ortalama Nargile Servisi:</span> <b id="hmdDailyLbl">100 Seans / Gün</b></label>
+            <label for="hmdDailySlider"><span>Günlük ortalama nargile servisi:</span> <b id="hmdDailyLbl">100 Seans / Gün</b></label>
             <input type="range" id="hmdDailySlider" min="20" max="300" step="5" value="100" oninput="calcHmdRoi()">
           </div>
-
           <div class="field">
-            <label for="hmdTobaccoSlider"><span>Toptan Tütün Maliyeti (USD/kg • 22 g → hedef 13 g = örnek 9 g/seans):</span> <b id="hmdTobaccoLbl">$60/kg (+$1.620/Ay)</b></label>
-            <input type="range" id="hmdTobaccoSlider" min="30" max="150" step="5" value="60" oninput="calcHmdRoi()">
+            <label for="hmdTobaccoSlider"><span>Toptan tütün fiyatınız (kg başı · 22 g → hedef 13 g):</span> <b id="hmdTobaccoLbl">—</b></label>
+            <input type="range" id="hmdTobaccoSlider" min="800" max="4000" step="50" value="1600" oninput="calcHmdRoi()">
           </div>
-
           <div class="field">
-            <label for="hmdStaffSlider"><span>Közcü Personel Sayısı (kişi başı $1.200/ay tam maliyet • %50 hazırlık payı düşülür):</span> <b id="hmdStaffLbl">2 Personel (Net +$1.200)</b></label>
+            <label for="hmdStaffSlider"><span>Közcü personel sayısı (yarısı şarj ve yıkamaya kalır):</span> <b id="hmdStaffLbl">—</b></label>
             <input type="range" id="hmdStaffSlider" min="0" max="4" step="1" value="2" oninput="calcHmdRoi()">
           </div>
-
           <div style="font-size:13.5px;color:var(--text-muted);line-height:1.75;border-top:1px solid var(--line);padding-top:16px">
-            <div style="display:flex;justify-content:space-between;margin-bottom:6px">
-              <span>Aylık Köz (8,5 Küp) + Ocak + Yanık/HVAC − Elektrik (~$0,01/seans):</span>
-              <strong id="hmdMatSave" style="color:var(--gold-light)">+$2.250 / Ay</strong>
-            </div>
-            <div style="display:flex;justify-content:space-between;margin-bottom:6px">
-              <span>Aylık Tütün Gramaj Kazancı (22g → 13g = 9g/Seans):</span>
-              <strong id="hmdTobSave" style="color:#10b981;font-size:15px">+$1.620 / Ay (27,0 kg/Ay)</strong>
-            </div>
-            <div style="display:flex;justify-content:space-between;margin-bottom:6px">
-              <span>%50 Net İş Gücü Kazancı (Şarj &amp; Lüle Yıkama Düşülmüş):</span>
-              <strong id="hmdStaffSave" style="color:var(--accent-ok);font-size:15px">+$1.200 / Ay</strong>
-            </div>
-            <div style="display:flex;justify-content:space-between;margin-bottom:6px">
-              <span>800 Çevrim Pil + Yıllık %10 Ekipman Yıpranma Karşılığı:</span>
-              <strong id="hmdWearReserve" style="color:#f59e0b">-$190 / Ay</strong>
-            </div>
-            <div style="display:flex;justify-content:space-between;margin-bottom:6px">
-              <span>Örnek Filo Yatırımı (masa başı ~$400 varsayımı, Smart HMD için varsayılan $300 dahil; fiyat lansmanda açıklanacak) &amp; Geri Dönüş:</span>
-              <strong id="hmdCapexPayback" style="color:var(--gold)">~$12.000 (30 Masa) • ~2,5 Ay</strong>
-            </div>
-            <div style="display:flex;justify-content:space-between;padding-top:6px;border-top:1px dashed var(--line)">
-              <span>Yılda Tasarruf Edilen Kömür &amp; Tütün:</span>
-              <strong id="hmdPayback" style="color:var(--gold)">4,5 Ton Köz + 324 kg Tütün / Yıl</strong>
-            </div>
+            <div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:6px"><span>Köz + ocak + yanık payı − elektrik:</span><strong id="hmdMatSave" style="color:var(--gold-light)">—</strong></div>
+            <div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:6px"><span>Tütün farkı (9 g/seans):</span><strong id="hmdTobSave" style="color:#10b981">—</strong></div>
+            <div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:6px"><span>Net iş gücü farkı:</span><strong id="hmdStaffSave" style="color:var(--accent-ok)">—</strong></div>
+            <div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:6px"><span>Pil + yıpranma karşılığı:</span><strong id="hmdWearReserve" style="color:#f59e0b">—</strong></div>
+            <div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:6px"><span>Örnek filo yatırımı (masa başı <span data-m="v_masa">₺17.000</span>; Smart HMD fiyatı lansmanda kesinleşir) ve geri dönüş:</span><strong id="hmdCapexPayback" style="color:var(--gold)">—</strong></div>
+            <div style="display:flex;justify-content:space-between;gap:12px;padding-top:6px;border-top:1px dashed var(--line)"><span>Yılda daha az köz ve tütün:</span><strong id="hmdPayback" style="color:var(--gold)">—</strong></div>
           </div>
         </div>
-
         <div class="out">
-          <div>
-            <small>Yıpranma Karşılığı Düşülmüş Aylık Net Kazanç</small>
-            <b id="hmdMonthlyNet">$4.880</b>
-          </div>
-          <div class="line">
-            <small>Yıllık Toplam Net Kâr Artışı</small>
-            <b id="hmdYearlyNet" style="font-size:38px;color:var(--accent-ok)">$58.560</b>
-          </div>
+          <div><small>Yıpranma sonrası aylık örnek net</small><b id="hmdMonthlyNet"><span data-m="lo_net_ay">+₺174.433</span></b></div>
+          <div class="line"><small>Yıllık örnek net</small><b id="hmdYearlyNet" style="font-size:38px;color:var(--accent-ok)"><span data-m="lo_net_yil">+₺2.093.200</span></b></div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
             <a class="btn gold sm" style="flex:1" id="hmdWaBtn" href="https://wa.me/905467331184" target="_blank" rel="noopener">Filo Ön Talebi Bırakın (WhatsApp) →</a>
           </div>
         </div>
       </div>
 
-      <!-- KURUMSAL TEKLİF PDF -->
-      <div id="resmi-pdf-raporlar">
-        <h3 style="margin-bottom:8px;font-size:20px">Kurumsal bilgi dosyası</h3>
-        <p style="font-size:14px;color:var(--text-muted);margin-bottom:0">Planlanan kurumsal yaklaşımı inceleyin. Bu aşamada Smart HMD için satış veya teslimat taahhüdü verilmez.</p>
-
-        <div class="report-dl-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
-
-
-          
-        </div>
-      </div>
-
+      <p class="pazar-not">Kaynaklar: Türkiye konut elektriği EPDK 4 Nisan 2026 tarifesi (vergiler dahil, düşük kademe); işletme elektriği, köz ve tütün fiyatları Aralık 2026 perakende/toptan piyasa örnekleridir; personel maliyeti 2026 asgari ücret işveren maliyetinin üzerinde bir varsayımdır. Diğer pazarlarda da yerel fiyat örnekleri kullanılmıştır.</p>
     </div>
   </section>
 
@@ -1363,118 +1193,7 @@ function toggleBoost() {
   }
 }
 
-function calcHmdRoi() {
-  const dailyEl = document.getElementById('hmdDailySlider');
-  const staffEl = document.getElementById('hmdStaffSlider');
-  if (!dailyEl || !staffEl) return;
-  const daily = parseInt(dailyEl.value, 10) || 100;
-  const tobEl = document.getElementById('hmdTobaccoSlider');
-  const tobKg = tobEl ? (parseInt(tobEl.value, 10) || 60) : 60;
-  const staff = parseInt(staffEl.value, 10) || 0;
-
-  if (!CSS.supports('accent-color', '#d4af37')) {
-    const p1 = ((daily - 20) / (300 - 20)) * 100;
-    const p2 = (staff / 4) * 100;
-    dailyEl.style.setProperty('--progress', p1 + '%');
-    if (tobEl) tobEl.style.setProperty('--progress', (((tobKg - 30) / (150 - 30)) * 100) + '%');
-    staffEl.style.setProperty('--progress', p2 + '%');
-  }
-  const num = function (n) { return n.toLocaleString('tr-TR'); };
-  const dec1 = function (n) { return n.toLocaleString('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); };
-
-  // USD örnek model (ihracat pazarlarındaki bir lounge için varsayımlar; b2b-kurumsal ile aynı)
-  const staffNetSave = staff * 600;
-  const estTables = Math.max(6, Math.round(daily * 0.3));
-  const estCapex = estTables * 400;
-  const cellCycleMonth = Math.round(daily * 30 * 0.03);
-  const equipWearMonth = Math.round((estCapex * 0.10) / 12);
-  const wearReserve = cellCycleMonth + equipWearMonth;
-
-  const matSave = Math.round(daily * 22.5);
-  const tobKgSavedMonth = (daily * 30 * 9) / 1000;
-  const tobKgSavedYear  = Math.round(tobKgSavedMonth * 12);
-  const tobSaveMonth    = Math.round(tobKgSavedMonth * tobKg);
-
-  document.getElementById('hmdDailyLbl').innerText = daily + ' Seans / Gün';
-  if (document.getElementById('hmdTobaccoLbl')) {
-    document.getElementById('hmdTobaccoLbl').innerText = '$' + num(tobKg) + '/kg (+$' + num(tobSaveMonth) + '/Ay)';
-  }
-  document.getElementById('hmdStaffLbl').innerText = staff + ' Personel (Net +$' + num(staffNetSave) + ')';
-
-  const monthlyNet = Math.max(0, matSave + tobSaveMonth + staffNetSave - wearReserve);
-  const yearlyNet = monthlyNet * 12;
-  const paybackMonths = monthlyNet > 0 ? dec1(estCapex / monthlyNet) : '—';
-  const coalKgYear = Math.round(daily * 30 * 12 * 0.125);
-  const coalTonYear = dec1(coalKgYear / 1000);
-
-  document.getElementById('hmdMatSave').innerText = '+$' + num(matSave) + ' / Ay';
-  if (document.getElementById('hmdTobSave')) {
-    document.getElementById('hmdTobSave').innerText = '+$' + num(tobSaveMonth) + ' / Ay (' + dec1(tobKgSavedMonth) + ' kg/Ay)';
-  }
-  document.getElementById('hmdStaffSave').innerText = '+$' + num(staffNetSave) + ' / Ay';
-  if (document.getElementById('hmdWearReserve')) {
-    document.getElementById('hmdWearReserve').innerText = '-$' + num(wearReserve) + ' / Ay';
-  }
-  if (document.getElementById('hmdCapexPayback')) {
-    document.getElementById('hmdCapexPayback').innerText = '~$' + num(estCapex) + ' (' + estTables + ' Masa) • ~' + paybackMonths + ' Ay';
-  }
-  document.getElementById('hmdPayback').innerText = coalTonYear + ' Ton Köz + ' + num(tobKgSavedYear) + ' kg Tütün / Yıl';
-  document.getElementById('hmdMonthlyNet').innerText = '$' + num(monthlyNet);
-  document.getElementById('hmdYearlyNet').innerText = '$' + num(yearlyNet);
-
-  const waBtn = document.getElementById('hmdWaBtn');
-  if (waBtn) {
-    const msg = 'Merhaba NARION, Smart HMD filo ön talebi bırakmak istiyorum (' + daily + ' seans/gün, ~' + estTables + ' masa, ~$' + num(estCapex) + ' örnek filo, +$' + num(monthlyNet) + '/ay örnek net fark).';
-    waBtn.href = 'https://wa.me/905467331184?text=' + encodeURIComponent(msg);
-  }
-}
-
-function calcHomeRoi() {
-  const weeklyEl = document.getElementById('homeWeeklySlider');
-  const dmgEl = document.getElementById('homeDamageSlider');
-  if (!weeklyEl || !dmgEl) return;
-
-  const weekly = parseInt(weeklyEl.value, 10) || 7;
-  const includeDmg = parseInt(dmgEl.value, 10) === 1;
-  if (!CSS.supports('accent-color', '#d4af37')) {
-    weeklyEl.style.setProperty('--progress', (((weekly - 1) / (21 - 1)) * 100) + '%');
-    dmgEl.style.setProperty('--progress', (includeDmg ? 100 : 0) + '%');
-  }
-  const num = function (n) { return n.toLocaleString('tr-TR'); };
-  const dec1 = function (n) { return n.toLocaleString('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); };
-  const monthlySessions = Math.round(weekly * 4.33);
-  const yearlySessions = weekly * 52;
-
-  // USD örnek ev seansı: Köz 8 küp ($0,70) + Cezve ($0,10) + 9 g tütün farkı ($0,72, $80/kg) = $1,52
-  // vs Elektrik (~$0,01) + Pil hücresi ($0,03) = $0,04 -> Net $1,48/seans
-  const directMonthlySave = Math.round(monthlySessions * 1.48);
-  // Örnek yanık/ısı kaybı risk payı: 30 seans için ~$10/ay
-  const extraMonthlySave = includeDmg ? Math.round(5 + monthlySessions * 0.17) : 0;
-  const monthlyNet = directMonthlySave + extraMonthlySave;
-  const yearlyNet = monthlyNet * 12;
-
-  const hoursSavedYear = Math.round((yearlySessions * 30) / 60);
-  const coalKgYear = Math.max(1, Math.round(yearlySessions * 0.12));
-  const tobKgYear = dec1((yearlySessions * 9) / 1000);
-
-  const perDayTxt = weekly === 7 ? ' (Günde 1)' : (weekly === 14 ? ' (Günde 2)' : (weekly === 21 ? ' (Günde 3)' : ''));
-  document.getElementById('homeWeeklyLbl').innerText = 'Haftada ' + weekly + ' Kez' + perDayTxt + ' (' + monthlySessions + ' Seans/Ay)';
-  document.getElementById('homeDamageLbl').innerText = includeDmg ? 'Evet (Örnek Risk Payı Dahil)' : 'Hayır (Yalnız Köz + Cezve + 9 g Tütün)';
-  document.getElementById('homeDirectSave').innerText = '$' + num(directMonthlySave) + ' / Ay';
-  document.getElementById('homeExtraSave').innerText = '$' + num(extraMonthlySave) + ' / Ay';
-  document.getElementById('homeTimeSave').innerText = hoursSavedYear + ' Saat / Yıl (' + Math.max(1, Math.round(hoursSavedYear / 24)) + ' Tam Gün)';
-  document.getElementById('homeCoalKg').innerText = coalKgYear + ' kg Köz + ' + tobKgYear + ' kg Tütün / Yıl';
-  document.getElementById('homeMonthlyNet').innerText = '$' + num(monthlyNet) + ' / Ay';
-  document.getElementById('homeYearlyNet').innerText = '$' + num(yearlyNet) + ' / Yıl';
-
-  const homeWaBtn = document.getElementById('homeWaBtn');
-  if (homeWaBtn) {
-    const hMsg = 'Merhaba NARION, ev kullanıcısı örnek hesabında haftada ' + weekly + ' seans için yıllık ~$' + num(yearlyNet) + ' örnek fark ve ' + hoursSavedYear + ' saat zaman hesapladım. Smart HMD lansmanı hakkında bilgi almak istiyorum.';
-    homeWaBtn.href = 'https://wa.me/905467331184?text=' + encodeURIComponent(hMsg);
-  }
-}
-calcHmdRoi();
-calcHomeRoi();
+// Maliyet hesapları: ../assets/maliyet.js
 
 // Erişilebilir Sekmeli Rehber (modern-web-guidance: tabs — selection follows focus + beforematch)
 (function () {
@@ -1603,5 +1322,6 @@ calcHomeRoi();
 
 <script src="../assets/menu.js?v=20261205-panel" defer></script>
 <script src="../assets/prices.js?v=20261201-copy" defer></script>
+<script src="../assets/maliyet.js?v=20261215" defer></script>
 </body>
 </html>

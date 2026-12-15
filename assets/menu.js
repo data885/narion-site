@@ -369,20 +369,27 @@
       var ROI_TXT = {
         tr: { nf: 'tr-TR', day: ' nargile/gün', mo: ' / ay', yr: ' / yıl', kg: ' kg / yıl',
               cafe: 'Lounge', home: 'Ev',
-              wa: function (d, mode, m) { return 'Merhaba NARION, günde ' + d + ' nargile (' + mode + ') için USD bazlı örnek hesapta aylık ' + m + ' fark çıktı; Smart HMD lansmanı hakkında bilgi almak istiyorum.'; } },
+              wa: function (d, mode, m) { return 'Merhaba NARION, günde ' + d + ' nargile (' + mode + ') için örnek hesapta aylık ' + m + ' fark çıktı; Smart HMD lansmanı hakkında bilgi almak istiyorum.'; } },
         en: { nf: 'en-US', day: ' hookahs/day', mo: ' / mo', yr: ' / yr', kg: ' kg / year',
               cafe: 'lounge', home: 'home',
-              wa: function (d, mode, m) { return 'Hello NARION, for ' + d + ' daily ' + mode + ' sessions the USD example calculation shows ~' + m + '/mo difference. I would like information about the Smart HMD launch.'; } },
+              wa: function (d, mode, m) { return 'Hello NARION, for ' + d + ' daily ' + mode + ' sessions the example calculation shows ~' + m + '/mo difference. I would like information about the Smart HMD launch.'; } },
         ar: { nf: 'en-US', day: ' أرجيلة/يوم', mo: ' / شهر', yr: ' / سنة', kg: ' كغ / سنة',
               cafe: 'صالة', home: 'منزل',
-              wa: function (d, mode, m) { return 'مرحباً NARION، في الحساب التوضيحي بالدولار لعدد ' + d + ' جلسة يومياً (' + mode + ') ظهر فرق شهري يقارب ' + m + '. أرغب في معرفة المزيد عن إطلاق Smart HMD.'; } },
+              wa: function (d, mode, m) { return 'مرحباً NARION، في الحساب التوضيحي لعدد ' + d + ' جلسة يومياً (' + mode + ') ظهر فرق شهري يقارب ' + m + '. أرغب في معرفة المزيد عن إطلاق Smart HMD.'; } },
         ru: { nf: 'ru-RU', day: ' кальянов/день', mo: ' / мес.', yr: ' / год', kg: ' кг / год',
               cafe: 'лаунж', home: 'дом',
-              wa: function (d, mode, m) { return 'Здравствуйте, NARION! В примерном расчёте в USD для ' + d + ' сеансов в день (' + mode + ') разница составила около ' + m + ' в месяц. Хочу узнать о запуске Smart HMD.'; } }
+              wa: function (d, mode, m) { return 'Здравствуйте, NARION! В примерном расчёте для ' + d + ' сеансов в день (' + mode + ') разница составила около ' + m + ' в месяц. Хочу узнать о запуске Smart HMD.'; } }
       };
       var RT = ROI_TXT[roiLang] || ROI_TXT.tr;
 
+      function roiPazar() {
+        var NM = window.NarionMaliyet;
+        return NM && NM.secili ? NM.PAZAR[NM.secili()] : null;
+      }
+
       function formatMoney(val) {
+        var NM = window.NarionMaliyet, p = roiPazar();
+        if (p) return '+' + NM.para(p, Math.round(val), 0);
         var rounded = Math.round(val);
         return '+$' + rounded.toLocaleString(RT.nf);
       }
@@ -391,7 +398,18 @@
         if (!slider) return;
         var daily = Number(slider.value) || 1;
         var monthly, yearly, coalKg;
-        if (currentMode === 'cafe') {
+        var NMp = roiPazar();
+        if (NMp) {
+          // Pazara göre örnek model (assets/maliyet.js)
+          var NM = window.NarionMaliyet;
+          if (currentMode === 'cafe') {
+            var L = NM.lounge(NMp, daily, NMp.tutIs, daily * 2 / 100);
+            monthly = L.net; coalKg = Math.round(L.kozKgAy * 12);
+          } else {
+            monthly = NM.ev(NMp, daily * 30, true).net; coalKg = Math.round(daily * 365 * NM.F.evKup * NM.F.kupKg);
+          }
+          yearly = monthly * 12;
+        } else if (currentMode === 'cafe') {
           // USD örnek lounge modeli (b2b-kurumsal ile aynı): 100 seans/gün için aylık net $4.880 (kömür ~375 kg/ay)
           var cafePer = 4880 / 3000;
           monthly = daily * 30 * cafePer;
@@ -438,6 +456,7 @@
         });
       }
 
+      document.addEventListener('narion-pazar', renderRoi);
       if (slider) {
         slider.addEventListener('input', renderRoi);
         slider.addEventListener('change', function () {
