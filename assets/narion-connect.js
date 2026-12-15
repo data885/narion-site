@@ -172,6 +172,33 @@
       cleanTooHot: 'Для очистки чаша должна остыть ниже 95°C.',
       purgeToast: 'Smart Purge (+45 Па): нагрев отключён на 12 сек (AKILLI TAHLİYE), цель снижена на -5°C.',
       nfcPodToast: 'NFC 13 г Eco-Pod (275°C): загружен 3-ступенчатый профиль (экономия 41% табака).'
+    },
+    pt: {
+      connTwin: 'MODO SIMULADOR (SEM DISPOSITIVO)',
+      connBle: 'HMD FÍSICO CONECTADO (BLE 5.0)',
+      connWs: 'HMD LOCAL CONECTADO (HTTP/WS)',
+      stStandby: 'MODO DE ESPERA',
+      stPreheat: 'PRÉ-AQUECIMENTO CERÂMICO',
+      stReady: 'PID ESTABILIZADO NA META',
+      stDraw: 'SMART DRAW BOOST (+15%)',
+      stPurge: 'SMART PURGE (ALÍVIO • -5°C)',
+      stSleep: 'ECO AUTO-SLEEP (185°C)',
+      stClean: 'AUTOLIMPEZA MORNA 65°C',
+      stFaultTilt: 'CORTE DE SEGURANÇA: INCLINAÇÃO >35°!',
+      stFaultScorch: 'PROTEÇÃO: ROSH SECO DETECTADO',
+      stFaultSensorDiv: 'DIVERGÊNCIA ENTRE SENSORES (>15°C)',
+      stFaultHwComp: 'CORTE DE HARDWARE 335°C!',
+      stFaultBat: 'BATERIA BAIXA: TROCA A QUENTE EM 5 s',
+      targetFmt: 'Meta: {t}°C • {m}',
+      modes: ['Espera', 'Pouco melaço (252°C)', 'Blonde clássico (278°C)', 'Blonde suculento (294°C)', 'Herbal (234°C)', 'Receita personalizada', 'Autolimpeza'],
+      bleUnsupported: 'Este navegador não oferece Web Bluetooth (ex.: Safari no iPhone). Siga o guia de Wi-Fi local em 3 passos (http://192.168.4.1) na janela para conectar a um rosh físico.',
+      wsMixedBlocked: 'O navegador bloqueia ws://192.168.4.1 a partir de uma página HTTPS (conteúdo misto). Conecte-se ao Wi-Fi do HMD e abra http://192.168.4.1 diretamente.',
+      wsUnreachable: 'Não foi possível alcançar um rosh NARION em 192.168.4.1:81. Segure o botão do HMD por 3 s para ativar o Wi-Fi. (Continuando no modo simulador.)',
+      pinErr: 'PIN do sommelier inválido! (PIN de demonstração: 1453)',
+      lockBlocked: 'Bloqueio do sommelier ativo: o cliente só ajusta entre 245–295°C.',
+      cleanTooHot: 'O rosh precisa esfriar abaixo de 95°C antes da autolimpeza a 65°C.',
+      purgeToast: 'Smart Purge (+45 Pa) detectado: aquecimento pausado por 12 s e meta reduzida em -5°C.',
+      nfcPodToast: 'Eco-Pod NFC de 13 g sincronizado: curva de 275°C e rampa de sabor em 3 etapas carregadas (economia de tabaco estimada em 41% no simulador).'
     }
   };
   var T = I18N[LANG] || I18N.tr;
@@ -728,7 +755,7 @@
       elTarget.textContent = T.targetFmt.replace('{t}', Math.round(f.targetC)).replace('{m}', mName);
     }
 
-    var minUnit = LANG === 'en' ? ' min' : (LANG === 'ar' ? ' د' : (LANG === 'ru' ? ' мин' : ' dk'));
+    var minUnit = (LANG === 'en' || LANG === 'pt') ? ' min' : (LANG === 'ar' ? ' د' : (LANG === 'ru' ? ' мин' : ' dk'));
     var fmtPct = function (n) { return LANG === 'tr' ? ('%' + n) : (n + '%'); };
     setText('nc-m-bat', fmtPct(f.batteryPct));
     setText('nc-m-rem', Math.round(f.remainSec / 60) + minUnit);
@@ -1070,6 +1097,8 @@
       box.innerHTML = 'Recommended 3-Stage Curve: <b>Pre-Heat ' + rec.preC + '°C (' + rec.preMin + 'm)</b> → <b>Session ' + rec.sessionC + '°C</b> → <b>45m Guard ' + rec.guardC + '°C</b>';
     } else if (LANG === 'ar') {
       box.innerHTML = 'المنحنى الذكي المقترح: <b>تسخين ' + rec.preC + '°C</b> ← <b>جلسة ' + rec.sessionC + '°C</b> ← <b>حماية ' + rec.guardC + '°C</b>';
+    } else if (LANG === 'pt') {
+      box.innerHTML = 'Curva sugerida em 3 fases: <b>Pré-aquecimento ' + rec.preC + '°C (' + rec.preMin + ' min)</b> → <b>Sessão ' + rec.sessionC + '°C</b> → <b>Proteção 45 min ' + rec.guardC + '°C</b>';
     } else if (LANG === 'ru') {
       box.innerHTML = 'Профиль 3 фазы: <b>Прогрев ' + rec.preC + '°C (' + rec.preMin + 'м)</b> → <b>Сессия ' + rec.sessionC + '°C</b> → <b>Защита ' + rec.guardC + '°C</b>';
     } else {

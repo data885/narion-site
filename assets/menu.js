@@ -38,6 +38,10 @@
       labelMain = 'WhatsApp Линия';
       labelSub = '+90 546 733 1184';
       msg = 'Здравствуйте, пишу с сайта NARION по поводу Smart HMD и коллекции кальянов.';
+    } else if (lang.indexOf('pt') === 0) {
+      labelMain = 'WhatsApp Direto';
+      labelSub = '+90 546 733 1184 • Atendimento';
+      msg = 'Olá NARION, estou entrando em contato pelo site sobre o Smart HMD e a coleção de narguilés.';
     }
 
     var waUrl = 'https://wa.me/905467331184?text=' + encodeURIComponent(msg);
@@ -378,7 +382,10 @@
               wa: function (d, mode, m) { return 'مرحباً NARION، في الحساب التوضيحي لعدد ' + d + ' جلسة يومياً (' + mode + ') ظهر فرق شهري يقارب ' + m + '. أرغب في معرفة المزيد عن إطلاق Smart HMD.'; } },
         ru: { nf: 'ru-RU', day: ' кальянов/день', mo: ' / мес.', yr: ' / год', kg: ' кг / год',
               cafe: 'лаунж', home: 'дом',
-              wa: function (d, mode, m) { return 'Здравствуйте, NARION! В примерном расчёте для ' + d + ' сеансов в день (' + mode + ') разница составила около ' + m + ' в месяц. Хочу узнать о запуске Smart HMD.'; } }
+              wa: function (d, mode, m) { return 'Здравствуйте, NARION! В примерном расчёте для ' + d + ' сеансов в день (' + mode + ') разница составила около ' + m + ' в месяц. Хочу узнать о запуске Smart HMD.'; } },
+        pt: { nf: 'pt-BR', day: ' narguilés/dia', mo: ' / mês', yr: ' / ano', kg: ' kg / ano',
+              cafe: 'lounge', home: 'casa',
+              wa: function (d, mode, m) { return 'Olá NARION, no cálculo ilustrativo para ' + d + ' sessões por dia (' + mode + ') a diferença mensal ficou em ~' + m + '. Gostaria de informações sobre o lançamento do Smart HMD.'; } }
       };
       var RT = ROI_TXT[roiLang] || ROI_TXT.tr;
 

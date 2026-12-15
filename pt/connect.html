@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="pt-BR" dir="ltr" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NARION Connect: app de controle do rosh inteligente para narguilé via Bluetooth BLE 5.0</title>
+<meta name="description" content="Interface de controle móvel do NARION Smart HMD: Web Bluetooth BLE 5.0 real, ponte Wi-Fi para iOS, PID de 150–240°C ±1°C, infusão inteligente em 3 fases">
+<link rel="icon" type="image/svg+xml" href="../logo/favicon.svg">
+<link rel="apple-touch-icon" href="../logo/apple-touch-icon-180.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#0b0b0f">
+<link rel="stylesheet" href="../assets/style.css?v=20261205-wa">
+<link rel="stylesheet" href="../assets/narion-connect.css?v=5">
+<script async fetchpriority="low" src="https://www.googletagmanager.com/gtag/js?id=G-ZJZ819TVPE"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-ZJZ819TVPE");</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NARION">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="NARION Connect: Bluetooth BLE 5.0 &amp; app de controle do rosh inteligente para narguilé">
+<meta property="og:description" content="Interface de controle móvel do NARION Smart HMD: Web Bluetooth BLE 5.0 real, ponte Wi-Fi para iOS, PID de 150–240°C ±1°C, infusão inteligente em 3 fases">
+<meta property="og:url" content="https://narionhookah.com/pt/connect.html">
+<meta property="og:image" content="https://narionhookah.com/film/narion-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NARION Connect: Bluetooth BLE 5.0 &amp; app de controle do rosh inteligente para narguilé">
+<meta name="twitter:description" content="Interface de controle móvel do NARION Smart HMD: Web Bluetooth BLE 5.0 real, ponte Wi-Fi para iOS, PID de 150–240°C ±1°C, infusão inteligente em 3 fases">
+<meta name="twitter:image" content="https://narionhookah.com/film/narion-poster.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"NARION Connect — Bluetooth BLE 5.0 & app de controle do rosh inteligente para narguilé","description":"Interface de controle móvel do NARION Smart HMD: Web Bluetooth BLE 5.0 real, ponte Wi-Fi para iOS, PID de 150–240°C ±1°C, infusão inteligente em 3 fases, bloqueio B2B de garçom e painel da frota de mesas do café.","url":"https://narionhookah.com/pt/connect.html","inLanguage":"pt-BR","publisher":{"@type":"Organization","name":"NARION","url":"https://narionhookah.com/"},"dateModified":"2026-12-11"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://narionhookah.com/pt/index.html"},{"@type":"ListItem","position":2,"name":"NARION Connect","item":"https://narionhookah.com/pt/connect.html"}]}</script>
+<link rel="canonical" href="https://narionhookah.com/pt/connect.html">
+<link rel="alternate" hreflang="tr" href="https://narionhookah.com/tr/connect.html">
+<link rel="alternate" hreflang="en" href="https://narionhookah.com/en/connect.html">
+<link rel="alternate" hreflang="ar" href="https://narionhookah.com/ar/connect.html">
+<link rel="alternate" hreflang="ru" href="https://narionhookah.com/ru/connect.html">
+<link rel="alternate" hreflang="pt-BR" href="https://narionhookah.com/pt/connect.html">
+<link rel="alternate" hreflang="x-default" href="https://narionhookah.com/tr/connect.html">
+</head>
+<body>
+
+<div class="announce">
+  <div class="wrap">
+    <div>
+      <span class="announce-badge">SMART HMD · PROJETO EM DESENVOLVIMENTO</span>
+      <span>Ainda não produzido. Os trabalhos de engenharia e desenvolvimento de protótipo estão em andamento.</span>
+    </div>
+    <div>
+      <a href="on-kayit.html">Saiba mais sobre o Smart HMD →</a>
+    </div>
+  </div>
+</div>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="logo" href="./">
+      <span class="brand-mark">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="NARION">
+          <mask id="nl-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+            <rect width="100" height="100" fill="#fff"/>
+            <g stroke="#000" stroke-width="9" fill="none" stroke-linecap="round">
+              <path d="M50.00 0.00 L50.00 21.00"/>
+              <path d="M50.00 21.00 A35 35 0 0 0 28.45 22.42"/>
+              <path d="M6.70 75.00 L24.89 64.50"/>
+              <path d="M24.89 64.50 A35 35 0 0 0 36.89 82.45"/>
+              <path d="M93.30 75.00 L75.11 64.50"/>
+              <path d="M75.11 64.50 A35 35 0 0 0 84.66 45.13"/>
+            </g>
+          </mask>
+          <g mask="url(#nl-mask)">
+            <circle cx="50" cy="50" r="35" fill="none" stroke="currentColor" stroke-width="15"/>
+          </g>
+        </svg>
+      </span>
+      <div class="logo-txt">
+        <b>NARION</b>
+        <small>SMART HOOKAH SYSTEMS • ISTAMBUL</small>
+      </div>
+    </a>
+      <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+
+    <nav class="menu" id="menu" aria-label="Menu principal">
+      <div class="mi"><a href="./">Início</a></div>
+      <div class="mi"><a href="modeller.html">Coleção (17 modelos)</a></div>
+      <div class="mi"><a href="smart-hmd.html" class="on" aria-current="page">Smart HMD</a></div>
+      <div class="mi"><a href="parcalar.html">Peças</a></div>
+      <div class="mi"><a href="teknoloji.html">Engenharia</a></div>
+      <div class="mi"><a href="karsilastirma.html">Comparar</a></div>
+      <div class="mi"><a href="hakkinda.html">Sobre</a></div>
+    </nav>
+
+    <div class="head-cta">
+      <!-- DİL SEÇİCİ (YATAY BAR) -->
+      <nav class="langs" aria-label="Seleção de idioma"><a href="../tr/connect.html" hreflang="tr" lang="tr">TR</a><a href="../en/connect.html" hreflang="en" lang="en">EN</a><a href="../ar/connect.html" hreflang="ar" lang="ar">AR</a><a href="../ru/connect.html" hreflang="ru" lang="ru">RU</a><a href="connect.html" hreflang="pt-BR" lang="pt-BR" class="on" aria-current="page">PT</a></nav>
+      <a class="btn glass sm" href="on-kayit.html">Pré-cadastro</a>
+      <a class="btn gold sm" href="b2b-kurumsal.html">Empresas (B2B)</a>
+    </div>
+  </div>
+</header>
+
+<main class="nc-shell">
+  <div class="wrap">
+    <div class="crumbs" style="margin-bottom:14px">
+      <a href="./">Início</a> / <a href="smart-hmd.html">Smart HMD</a> / App NARION Connect
+    </div>
+
+    <div style="max-width:860px;margin-bottom:22px">
+      <span class="eyebrow">BLE 5.0 GATT + PONTE iOS • PWA QUE FUNCIONA SEM BAIXAR APP</span>
+      <h1 style="font-size:clamp(28px,4.2vw,44px);margin:6px 0 10px">NARION Connect <em>Central de controle do rosh inteligente</em></h1>
+      <p class="lead" style="font-size:15.5px;margin:0">Conecte-se ao seu NARION Smart HMD escaneando o QR ou diretamente via Bluetooth (BLE 5.0). Mesmo sem o dispositivo físico por perto, você pode testar na hora todos os recursos no Gêmeo Digital ao Vivo, que roda o protocolo real de telemetria binária de 20 bytes.</p>
+    </div>
+
+    
+    <!-- R2.2 COMPETITIVE STRENGTHS BANNER -->
+    <div class="nc-usp-strip">
+      <div class="nc-usp-chip">
+        <span style="font-size:20px;flex:none" aria-hidden="true">❄️</span>
+        <div><strong>Blindagem Cool-Touch™ ≤39°C</strong><span>A Blindagem Térmica de parede dupla + resfriamento ativo nunca queima a mão; esfria rápido em 90 s.</span></div>
+      </div>
+      <div class="nc-usp-chip">
+        <span style="font-size:20px;flex:none" aria-hidden="true">⚡</span>
+        <div><strong>Carga superrápida em 28 min</strong><span>Sem esperar 2 horas; bateria não inflamável com vida útil de 3.500+ ciclos + cartucho reserva na caixa.</span></div>
+      </div>
+      <div class="nc-usp-chip">
+        <span style="font-size:20px;flex:none" aria-hidden="true">🍂</span>
+        <div><strong>Assistente de tabaco &amp; melaço</strong><span>PID de 170–320°C; curva de 3 fases específica para cada marca de tabaco, seca ou com muito melaço.</span></div>
+      </div>
+      <div class="nc-usp-chip">
+        <span style="font-size:20px;flex:none" aria-hidden="true">🛡️</span>
+        <div><strong>Pod-alvo de 13 g &amp; sem carvão</strong><span>Tabaco 100% de folha verdadeira (13g vs 22g), zero carvão, zero cinza.</span></div>
+      </div>
+    </div>
+
+    <!-- TOP CONNECTION BAR -->
+    <div class="nc-top-strip">
+      <div class="nc-conn-group">
+        <span class="nc-pill" id="nc-conn-pill" data-conn="twin">
+          <span class="nc-pill-dot" aria-hidden="true"></span>
+          <span id="nc-conn-text">MODO SIMULADOR (DISPOSITIVO NÃO CONECTADO)</span>
+        </span>
+        <span class="nc-pill">NARION Smart OS</span>
+      </div>
+      <div class="nc-conn-group">
+        <button type="button" class="btn gold sm" id="nc-btn-ble">📡 Conectar ao rosh via Bluetooth (BLE 5.0)</button>
+        <button type="button" class="btn glass sm" id="nc-btn-ws">📱 Ponte iOS / Wi-Fi (192.168.4.1)</button>
+      </div>
+    </div>
+
+    <div class="nc-sim-ribbon" id="nc-sim-ribbon">
+      <span><strong>MODO SIMULADOR DE DEMONSTRAÇÃO (nenhum dispositivo físico conectado):</strong> Os valores na tela são gerados por um simulador térmico de malha fechada. Para conectar a um Smart HMD real, selecione <b>BLE 5.0</b> ou <b>Wi-Fi local iOS</b> no topo da tela.</span>
+      <button type="button" class="btn glass sm" id="nc-btn-ios-guide" style="padding:6px 12px;font-size:12px">Guia de conexão para iPhone</button>
+    </div>
+
+    <div id="nc-toast" role="status" aria-live="polite" hidden style="margin-bottom:18px;padding:12px 16px;border-radius:12px;background:rgba(212,175,55,0.16);border:1px solid rgba(212,175,55,0.5);color:#fef3c7;font-size:13.5px"></div>
+
+    <!-- APP WORKSPACE TABS -->
+    <div class="narion-tabs">
+      <div class="narion-tablist" id="nc-tablist" role="tablist" aria-label="NARION Connect">
+        <button type="button" role="tab" id="nc-tab-1" data-panel="nc-panel-1" aria-selected="true" tabindex="0">1 · Controle individual & da mesa</button>
+        <button type="button" role="tab" id="nc-tab-2" data-panel="nc-panel-2" aria-selected="false" tabindex="-1">2 · Painel de frota B2B para bar de café</button>
+        <button type="button" role="tab" id="nc-tab-3" data-panel="nc-panel-3" aria-selected="false" tabindex="-1">3 · Novos recursos & protocolo BLE</button>
+      </div>
+
+      <div class="narion-tabpanel-stack" style="margin-top:20px">
+        <!-- TAB 1: PERSONAL & TABLE COCKPIT -->
+        <div role="tabpanel" id="nc-panel-1" aria-labelledby="nc-tab-1" tabindex="0">
+          <div class="nc-cockpit">
+            <!-- LEFT: HANDSET CONTROLLER -->
+            <div class="nc-handset">
+              <div class="nc-handset-head">
+                <span>NARION SMART HMD</span>
+                <span style="color:var(--accent-ok)">Aquecimento sem carvão</span>
+              </div>
+
+              <div class="nc-halo-ring" id="nc-halo-ring">
+                <div class="nc-halo-inner">
+                  <div class="nc-halo-state" id="nc-halo-state">PID READY</div>
+                  <div class="nc-temp-actual" id="nc-temp-actual">277.5°</div>
+                  <div class="nc-temp-target" id="nc-temp-target">278°C</div>
+                </div>
+              </div>
+
+              <div id="nc-fault-banner" hidden style="margin-bottom:14px;padding:12px;border-radius:12px;background:rgba(239,68,68,0.16);border:1px solid rgba(239,68,68,0.55);color:#fecaca;font-size:12.5px">
+                <div style="margin-bottom:8px;font-weight:600">⚠️ Corte de segurança ativado (unidade de energia 0%): endireite o cabeçote e reinicie a trava:</div>
+                <button type="button" class="btn gold sm" id="nc-btn-clear-fault" style="width:100%">✅ Colocado na vertical: reiniciar trava</button>
+              </div>
+
+              <div class="nc-slider-box">
+                <div class="nc-slider-head">
+                  <label for="nc-temp-slider">Temperatura-alvo PID de precisão (170°C – 320°C)</label>
+                  <span class="nc-slider-val" id="nc-slider-val">278°C</span>
+                </div>
+                <div class="nc-range-row">
+                  <button type="button" class="nc-step-btn" id="nc-step-minus" aria-label="-1°C">−</button>
+                  <input type="range" class="nc-range" id="nc-temp-slider" min="170" max="320" step="1" value="278">
+                  <button type="button" class="nc-step-btn" id="nc-step-plus" aria-label="+1°C">+</button>
+                </div>
+                <div class="nc-lock-banner" id="nc-lock-banner" hidden>
+                  <span>🔒 Bloqueio do sommelier ativo (faixa permitida ao cliente: 245–295°C)</span>
+                </div>
+              </div>
+
+              
+              <!-- R2.2 SMART TOBACCO BRAND & MOLASSES ASSISTANT -->
+              <div class="nc-tobacco-box">
+                <div class="nc-tobacco-head">
+                  <strong>🍂 Assistente inteligente de calor por marca de tabaco &amp; melaço</strong>
+                  <span class="nc-tobacco-badge">R2.2 ESPECIAL</span>
+                </div>
+                <div class="nc-tobacco-fields">
+                  <select id="nc-tobacco-brand" class="nc-select" aria-label="Marca do tabaco">
+                    <option value="adalya">Adalya / Jibiar / Holster (muito melaço)</option>
+                    <option value="alfakher" selected>Al Fakher / Serbetli (Blonde padrão)</option>
+                    <option value="nakhla">Nakhla / Clássico (pouco melaço / seco)</option>
+                    <option value="darkside">Darkside / Musthave (Dark Leaf russo)</option>
+                    <option value="tangiers">Tangiers Noir / Birquq (Dark delicado)</option>
+                    <option value="starbuzz">Starbuzz / Fumari (Blonde denso em VG)</option>
+                    <option value="herbal">Herbal / pedra de vapor (0 nicotina)</option>
+                  </select>
+                  <div class="nc-tobacco-subgrid">
+                    <select id="nc-syrup-level" class="nc-select" aria-label="Teor de melaço">
+                      <option value="low">Melaço: pouco (-10°C)</option>
+                      <option value="normal" selected>Melaço: equilibrado</option>
+                      <option value="high">Melaço: muito (+8°C)</option>
+                    </select>
+                    <select id="nc-pack-style" class="nc-select" aria-label="Estilo de montagem">
+                      <option value="fluffy" selected>Carga: solta</option>
+                      <option value="semi">Carga: semiprensada</option>
+                      <option value="dense">Carga: prensada</option>
+                    </select>
+                  </div>
+                </div>
+                <div id="nc-recipe-summary" class="nc-recipe-summary">
+                  Curva de 3 fases recomendada: <b>Pré-aquecimento 294°C (3,5 min)</b> → <b>Puxada ideal 278°C</b> → <b>Manutenção no min 45: 266°C</b>
+                </div>
+                <div class="nc-tobacco-actions">
+                  <button type="button" class="btn gold sm" id="nc-btn-apply-recipe">🎯 Aplicar receita</button>
+                  <button type="button" class="btn glass sm" id="nc-btn-cooltouch" style="border-color:rgba(56,189,248,0.5);color:#7dd3fc">❄️ Ventoinha Cool-Touch 90 s</button>
+                </div>
+              </div>
+
+              <div class="nc-presets">
+                <button type="button" class="nc-preset-btn" data-mode="1" aria-pressed="false">
+                  <span>Blonde Leaf</span>
+                  <small>252°C • Folha clara / frutado</small>
+                </button>
+                <button type="button" class="nc-preset-btn" data-mode="2" aria-pressed="true">
+                  <span>Medium equilibrado</span>
+                  <small>278°C • Vapor denso clássico</small>
+                </button>
+                <button type="button" class="nc-preset-btn" data-mode="3" aria-pressed="false">
+                  <span>Dark Leaf</span>
+                  <small>294°C • Folha escura / Burley</small>
+                </button>
+                <button type="button" class="nc-preset-btn" data-mode="4" aria-pressed="false">
+                  <span>Herbal / 0 nicotina</span>
+                  <small>234°C • Herbal & pedra de vapor</small>
+                </button>
+              </div>
+
+              <div class="nc-action-grid">
+                <button type="button" class="btn gold sm" id="nc-btn-boost" style="width:100%">🔥 Boost de fumaça +15°C (90 s)</button>
+                <button type="button" class="btn glass sm" id="nc-btn-clean" style="width:100%">🧼 Pré-limpeza a 65°C (45 s)</button>
+              </div>
+              <div class="nc-action-grid">
+                <button type="button" class="btn glass sm" id="nc-btn-nfc-pod" style="width:100%;border-color:rgba(16,185,129,0.45);color:#6ee7b7">🏷️ NFC 13g Eco-Pod (275°C)</button>
+                <button type="button" class="btn glass sm" id="nc-btn-standby" style="width:100%">⏻ Espera / liga-desliga</button>
+              </div>
+
+              <div class="nc-metrics">
+                <div class="nc-metric"><b id="nc-m-bat">91%</b><span>SOC da bateria</span></div>
+                <div class="nc-metric"><b id="nc-m-rem">91 dk</b><span>Tempo restante</span></div>
+                <div class="nc-metric"><b id="nc-m-pwm">34%</b><span>Potência de aquecimento</span></div>
+                <div class="nc-metric"><b id="nc-m-draw">0 Pa</b><span>Detecção de puxada</span></div>
+                <div class="nc-metric"><b id="nc-m-puff">14</b><span>Contagem de tragadas</span></div>
+                <div class="nc-metric"><b id="nc-m-volt">13.34V</b><span>Nível da bateria</span></div>
+              </div>
+            </div>
+
+            <!-- RIGHT: TELEMETRY CURVE, SWITCHES & HARDWARE TESTBENCH -->
+            <div>
+              <div class="nc-panel-card">
+                <h3 style="font-size:19px;margin:0 0 4px">Gráfico ao vivo do sensor de temperatura de precisão: temperatura & acompanhamento PID</h3>
+                <p style="font-size:13px;color:var(--text-muted);margin:0">Linha dourada: núcleo cerâmico real °C • Linha tracejada: meta PID °C (amostragem de 4 Hz)</p>
+                <div class="nc-chart-box">
+                  <svg viewBox="0 0 480 140" preserveAspectRatio="none" role="img" aria-label="PID Thermal Curve">
+                    <line x1="0" y1="35" x2="480" y2="35" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+                    <line x1="0" y1="70" x2="480" y2="70" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+                    <line x1="0" y1="105" x2="480" y2="105" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+                    <polyline id="nc-svg-target" fill="none" stroke="rgba(56,189,248,0.65)" stroke-width="1.8" stroke-dasharray="5,4" points="0,40 480,40"/>
+                    <polyline id="nc-svg-actual" fill="none" stroke="#d4af37" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" points="0,42 480,42"/>
+                  </svg>
+                </div>
+
+                <div class="nc-switch-list">
+                  <div class="nc-switch-row">
+                    <label for="nc-sw-steep">
+                      Curva automática de infusão em 3 fases (Auto-Steep)
+                      <small>Pré-aquecimento (+10°C) → Platô estável → recuperação da glicerina após o minuto 55 (+6°C)</small>
+                    </label>
+                    <input id="nc-sw-steep" type="checkbox" switch checked>
+                  </div>
+
+                  <div class="nc-switch-row">
+                    <label for="nc-sw-lock">
+                      Bloqueio B2B de Sommelier / Garçom para cafés (PIN: 1453)
+                      <small>Impede que o cliente ajuste para 240°C e queime o tabaco; mantém a faixa segura de 245–295°C</small>
+                    </label>
+                    <input id="nc-sw-lock" type="checkbox" switch>
+                  </div>
+                </div>
+              </div>
+
+              <div class="nc-panel-card">
+                <h3 style="font-size:18px;margin:0 0 4px">Simulador ao vivo de hardware & sensores (gatilhos de simulação)</h3>
+                <p style="font-size:13px;color:var(--text-muted);margin:0">Teste ao vivo o sensor de pressão Smart Breath do Processador Inteligente NARION, o corte por inclinação com IMU de 6 eixos e a proteção contra tabaco seco:</p>
+                <div class="nc-sim-actions">
+                  <button type="button" class="btn gold sm" id="nc-sim-puff">💨 Mantenha pressionado: dar uma tragada (-48 Pa)</button>
+                  <button type="button" class="btn glass sm" id="nc-sim-purge" style="border-color:rgba(6,182,212,0.5);color:#67e8f9">🌬️ Soprar Smart Purge (+45 Pa)</button>
+                  <button type="button" class="btn glass sm" id="nc-sim-tilt">⚠️ >Teste de inclinação de 35° (<200 ms)</button>
+                  <button type="button" class="btn glass sm" id="nc-sim-scorch">🍂 Teste de tabaco seco (Scorch Guard)</button>
+                  <button type="button" class="btn glass sm" id="nc-sim-sleep">🌙 Eco-Sleep de 180 s (185°C) liga/desliga</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: B2B LOUNGE MULTI-TABLE FLEET -->
+        <div role="tabpanel" id="nc-panel-2" aria-labelledby="nc-tab-2" hidden="until-found">
+          <div class="nc-panel-card">
+            <h3 style="font-size:22px;margin:0 0 6px">NARION Lounge OS: painel ao vivo de mesas & frota de baterias</h3>
+            <p style="font-size:14px;color:var(--text-muted);margin:0 0 20px">No modo lounge de 30 mesas, o SoftAP fica totalmente desligado (zero poluição de beacons Wi-Fi); os cabeçotes se conectam ao Ethernet Bar Gateway por uma Rede Lounge sem fio criptografada em topologia estrela, e os alertas de Hot-Swap de 5 s são monitorados em tempo real:</p>
+
+            <div class="nc-fleet-grid">
+              <div class="nc-table-card">
+                <div style="display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:11.5px;color:var(--accent-ok)"><span>MESA 01 • TERRAÇO VIP</span><span>● 86% (78 min)</span></div>
+                <div style="font-family:var(--f-serif);font-size:28px;color:#fff;margin:8px 0 4px">195.0°C <span style="font-size:13px;color:var(--gold-light);font-family:var(--f-sans)">Blonde • Bloqueado</span></div>
+                <div style="font-size:12.5px;color:var(--text-muted)">42 tragadas • Aquecimento sem carvão • Bloqueio Sommelier: 245–295°C</div>
+              </div>
+
+              <div class="nc-table-card">
+                <div style="display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:11.5px;color:var(--accent-ok)"><span>MESA 02 • SALÃO</span><span>● 74% (66 min)</span></div>
+                <div style="font-family:var(--f-serif);font-size:28px;color:#fff;margin:8px 0 4px">225.2°C <span style="font-size:13px;color:var(--gold-light);font-family:var(--f-sans)">Dark Leaf</span></div>
+                <div style="font-size:12.5px;color:var(--text-muted)">68 tragadas • +15% Smart Breath Boost ativo</div>
+              </div>
+
+              <div class="nc-table-card">
+                <div style="display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:11.5px;color:#38bdf8"><span>MESA 03 • CAMAROTE A</span><span>● 98% (88 min)</span></div>
+                <div style="font-family:var(--f-serif);font-size:28px;color:#fff;margin:8px 0 4px">180.0°C <span style="font-size:13px;color:#38bdf8;font-family:var(--f-sans)">Herbal Wellness</span></div>
+                <div style="font-size:12.5px;color:var(--text-muted)">19 tragadas • 0% nicotina • Aquecimento sem carvão</div>
+              </div>
+
+              <div class="nc-table-card" data-alert="swap">
+                <div style="display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:11.5px;color:#f87171;font-weight:700"><span>MESA 04 • JARDIM</span><span>⚡ 9% HOT-SWAP!</span></div>
+                <div style="font-family:var(--f-serif);font-size:28px;color:#fff;margin:8px 0 4px">214.8°C <span style="font-size:13px;color:#fca5a5;font-family:var(--f-sans)">Restam 8 min</span></div>
+                <div style="font-size:12.5px;color:#fecaca">Minuto 88 • Cartucho reserva #07 pronto no dock de carga de 5 posições (100%)</div>
+              </div>
+
+              <div class="nc-table-card">
+                <div style="display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:11.5px;color:#f59e0b"><span>MESA 05 • SALÃO</span><span>◐ PRÉ-AQUECIMENTO (2:10)</span></div>
+                <div style="font-family:var(--f-serif);font-size:28px;color:#fff;margin:8px 0 4px">168.4°C <span style="font-size:13px;color:#fcd34d;font-family:var(--f-sans)">→ Meta de 278°C</span></div>
+                <div style="font-size:12.5px;color:var(--text-muted)">100% carregado • pronto para uso em 1 min 20 s</div>
+              </div>
+
+              <div class="nc-table-card">
+                <div style="display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:11.5px;color:#94a3b8"><span>BAR DOCK DE 5 POSIÇÕES #01</span><span>65W GaN POGO</span></div>
+                <div style="font-family:var(--f-serif);font-size:28px;color:var(--accent-ok);margin:8px 0 4px">4 / 5 ocupados</div>
+                <div style="font-size:12.5px;color:var(--text-muted)">Hoje: 74 sessões • Eletricidade: ~R$ 6 (Diferença de exemplo carvão + 9 g de tabaco: ~+R$ 353)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: NEW FEATURES & LIVE BINARY WIRE FRAME INSPECTOR -->
+        <div role="tabpanel" id="nc-panel-3" aria-labelledby="nc-tab-3" hidden="until-found">
+          <div class="nc-panel-card">
+            <h3 style="font-size:22px;margin:0 0 16px">6 novos recursos de engenharia no rosh inteligente & pacote BLE de 20 bytes ao vivo</h3>
+            <div class="grid3" style="margin-bottom:22px">
+              <div class="card" style="padding:20px">
+              <div style="font-family:var(--f-mono);font-size:11px;color:var(--gold);letter-spacing:0.08em;margin-bottom:6px">01 · R$ 0 DE CUSTO EXTRA (SOFTWARE)</div>
+              <h4 style="font-size:17px;margin:0 0 8px;color:#fff">Curva inteligente de infusão em 3 fases (Auto-Steep)</h4>
+              <p style="font-size:13.5px;color:#cbd5e1;margin:0;line-height:1.6">Em vez de um termostato fixo: infusão cerâmica controlada nos primeiros 3,5 min (+10°C), platô estável de ±1°C no meio da sessão e, após o minuto 55, um aumento escalonado de +6°C que recupera a glicerina da camada inferior.</p>
+            </div>
+<div class="card" style="padding:20px">
+              <div style="font-family:var(--f-mono);font-size:11px;color:var(--gold);letter-spacing:0.08em;margin-bottom:6px">02 · OBSERVADOR EM MALHA FECHADA (R2.1)</div>
+              <h4 style="font-size:17px;margin:0 0 8px;color:#fff">Proteção inteligente contra tabaco seco</h4>
+              <p style="font-size:13.5px;color:#cbd5e1;margin:0;line-height:1.6">Quando a glicerina/água se esgota com o PID travado na temperatura-alvo, a entalpia de vaporização termina e a potência de aquecimento em regime estável cai; o Smart Breath confirma isso com o coeficiente de resfriamento de cada tragada e o calor é cortado antes que surja o gosto amargo de queimado.</p>
+            </div>
+<div class="card" style="padding:20px">
+              <div style="font-family:var(--f-mono);font-size:11px;color:var(--gold);letter-spacing:0.08em;margin-bottom:6px">03 · R$ 0 DE CUSTO EXTRA (CAFÉ B2B)</div>
+              <h4 style="font-size:17px;margin:0 0 8px;color:#fff">Bloqueio por PIN de Sommelier / Garçom</h4>
+              <p style="font-size:13.5px;color:#cbd5e1;margin:0;line-height:1.6">No café, impede que o cliente selecione 240°C pelo app e queime o tabaco Blonde. O PIN do garçom (1453) trava a faixa segura (245–295°C); dentro dela, o cliente ajusta livremente.</p>
+            </div>
+<div class="card" style="padding:20px">
+              <div style="font-family:var(--f-mono);font-size:11px;color:var(--gold);letter-spacing:0.08em;margin-bottom:6px">04 · BLE 5.0 + HTTP LOCAL + Rede Lounge sem fio</div>
+              <h4 style="font-size:17px;margin:0 0 8px;color:#fff">Servidor iOS Same-Origin &amp; Rede Lounge sem fio B2B</h4>
+              <p style="font-size:13.5px;color:#cbd5e1;margin:0;line-height:1.6">Conecta via Web Bluetooth no Android; no iPhone, o Safari funciona direto pela interface local WPA2 criptografada (http://192.168.4.1) servida pelo Processador Inteligente NARION, sem esbarrar no bloqueio HTTPS Mixed Content. Nos cafés, usa-se a Rede Lounge sem fio.</p>
+            </div>
+<div class="card" style="padding:20px">
+              <div style="font-family:var(--f-mono);font-size:11px;color:var(--gold);letter-spacing:0.08em;margin-bottom:6px">05 · R$ 0 DE CUSTO EXTRA (SOFTWARE)</div>
+              <h4 style="font-size:17px;margin:0 0 8px;color:#fff">Pré-limpeza Pyro-Soft a 65°C & Eco-Sleep</h4>
+              <p style="font-size:13.5px;color:#cbd5e1;margin:0;line-height:1.6">Modo de amolecimento morno de 45 s a 65°C para lavar, sem raspar, o resíduo de melaço no rosh que esfria após a sessão + suspensão automática a 185°C quando não há tragada por 180 s, com despertar na primeira tragada.</p>
+            </div>
+<div class="card" style="padding:20px">
+              <div style="font-family:var(--f-mono);font-size:11px;color:var(--gold);letter-spacing:0.08em;margin-bottom:6px">06 · PROTEÇÃO DE HARDWARE OBRIGATÓRIA EM 4 CAMADAS DA SÉRIE 01</div>
+              <h4 style="font-size:17px;margin:0 0 8px;color:#fff">Fusível TCO de 355°C + sensor duplo + comparador de 335°C</h4>
+              <p style="font-size:13.5px;color:#cbd5e1;margin:0;line-height:1.6">Proteção de hardware contra fuga térmica com fusível térmico em série de 250°C, verificação de diferença entre Sensor de Precisão + Sensor de Segurança Reserva independente (erro &gt;15°C), Corte de Segurança Independente analógico de 335°C, independente do MCU, e proteção automática de hardware.</p>
+            </div>
+            </div>
+
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- NATIVE MODAL DIALOG: B2B SOMMELIER PIN (modern-web-guidance `dialog` Rule 1: no role/aria-modal) -->
+<dialog class="nc-dialog" id="nc-pin-dialog" closedby="any" aria-labelledby="nc-pin-title">
+  <h3 id="nc-pin-title" style="font-size:20px;margin:0 0 8px;color:#fff">Verificação de PIN B2B de Sommelier / Garçom</h3>
+  <p style="font-size:13.5px;color:#cbd5e1;margin:0 0 16px;line-height:1.55">Digite o PIN de 4 dígitos do estabelecimento para travar ou liberar o limite de temperatura do cliente (245–295°C) (PIN de demonstração: 1453):</p>
+  <form method="dialog">
+    <label for="nc-pin-input" class="sr-only">PIN</label>
+    <input type="password" inputmode="numeric" maxlength="4" id="nc-pin-input" class="nc-pin-input" value="1453" autocomplete="off">
+    <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px">
+      <button type="submit" value="cancel" class="btn glass sm" autofocus>Cancelar</button>
+      <button type="submit" value="confirm" class="btn gold sm">Confirmar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- NATIVE MODAL DIALOG: iOS SAFARI SAME-ORIGIN LOCAL HTTP/WS GUIDE (modern-web-guidance `dialog` Rule 1) -->
+<dialog class="nc-dialog" id="nc-ios-dialog" closedby="any" aria-labelledby="nc-ios-title">
+  <h3 id="nc-ios-title" style="font-size:19px;margin:0 0 8px;color:#fff">Conexão com dispositivo físico no iPhone (iOS Safari)</h3>
+  <p style="font-size:13px;color:#cbd5e1;margin:0;line-height:1.55">O Safari do Apple iOS não oferece Web Bluetooth e, por segurança (Mixed Content), os navegadores <code>https://</code> não permitem que o site acesse o endereço local <code>ws://192.168.4.1</code> via soquete. Para se conectar sem baixar um app:</p>
+  <ol class="nc-ios-steps">
+    <li>Mantenha pressionado o botão do NARION Smart HMD por <b>3 segundos</b> para abrir o ponto de acesso Wi-Fi criptografado (<b>NARION-HMD-XXXX</b>).</li>
+    <li>Nas configurações de Wi-Fi do iPhone, conecte-se a essa rede com a senha WPA2 exibida na tela OLED do dispositivo.</li>
+    <li>Use o botão abaixo para abrir diretamente a interface de controle local do próprio cabeçote:</li>
+  </ol>
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:14px">
+    <a class="btn gold sm" href="http://192.168.4.1/" rel="noopener" style="flex:1;text-align:center">🔗 Abrir a interface local http://192.168.4.1 →</a>
+    <form method="dialog" style="margin:0">
+      <button type="submit" value="close" class="btn glass sm" autofocus>Continuar no simulador</button>
+    </form>
+  </div>
+</dialog>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <a class="logo" href="./">
+          <span class="brand-mark">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="NARION">
+              <mask id="nl-mask-foot" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+                <rect width="100" height="100" fill="#fff"/>
+                <g stroke="#000" stroke-width="9" fill="none" stroke-linecap="round">
+                  <path d="M50.00 0.00 L50.00 21.00"/>
+                  <path d="M50.00 21.00 A35 35 0 0 0 28.45 22.42"/>
+                  <path d="M6.70 75.00 L24.89 64.50"/>
+                  <path d="M24.89 64.50 A35 35 0 0 0 36.89 82.45"/>
+                  <path d="M93.30 75.00 L75.11 64.50"/>
+                  <path d="M75.11 64.50 A35 35 0 0 0 84.66 45.13"/>
+                </g>
+              </mask>
+              <g mask="url(#nl-mask-foot)">
+                <circle cx="50" cy="50" r="35" fill="none" stroke="currentColor" stroke-width="15"/>
+              </g>
+            </svg>
+          </span>
+          <div class="logo-txt">
+            <b>NARION</b>
+            <small>SMART HOOKAH SYSTEMS • ISTAMBUL</small>
+          </div>
+        </a>
+        <p style="margin-top:16px;font-size:13.5px;color:var(--text-muted);line-height:1.7">Coleção de narguilés e o Smart HMD em desenvolvimento. Design e ritual de Istambul.</p>
+      </div>
+
+      <div class="foot-col">
+        <h4>Coleção</h4>
+        <ul>
+          <li><a href="modeller.html">Todos os modelos (17 conjuntos)</a></li>
+          <li><a href="narion-koza.html">NARION KOZA (carro-chefe)</a></li>
+          <li><a href="smart-hmd.html">Smart HMD — controlador de calor elétrico</a></li>
+          <li><a href="karsilastirma.html">Comparação de modelos</a></li>
+          <li><a href="parcalar.html">Peças de reposição &amp; vasos para narguilé</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h4>Engenharia</h4>
+        <ul>
+          <li><a href="teknoloji.html">Tecnologia & inovação</a></li>
+          <li><a href="teknoloji.html#bayonet">Mecanismo de baioneta 45°</a></li>
+          <li><a href="smart-hmd.html#kozsuz-isitma">Análise técnica do aquecimento sem carvão</a></li>
+          <li><a href="nargile-rehberi.html">Guia de narguilé &amp; rosh inteligente</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h4>Empresas</h4>
+        <ul>
+          <li><a href="b2b-kurumsal.html">Soluções para lounges & cafés (B2B)</a></li>
+          <li><a href="b2b-kurumsal.html#roi-hesaplayici">Calculadora de ROI ao vivo</a></li>
+          <li><a href="distributorluk.html">Narguilé no atacado &amp; revenda</a></li>
+          <li><a href="on-kayit.html">Pré-cadastro individual</a></li>
+          <li><a href="hakkinda.html">Sobre nós & contato</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot-bar">
+      <span>© 2026 NARION Hookah Systems. Todos os direitos reservados.</span>
+      <span>ISTAMBUL</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/menu.js?v=20261216-pt" defer></script>
+<script src="../assets/narion-connect.js?v=20261216-pt" defer></script>
+</body>
+</html>

@@ -53,6 +53,14 @@
       period: "Стартовые цены действуют для предзаказов, оформленных в период запуска.",
       note: "Стартовые цены действуют для предзаказов, оформленных в период запуска. Все цены включают НДС.",
       hmd: "Продаётся отдельно"
+    },
+    pt: {
+      badge: "LANÇAMENTO",
+      launch: "Preço de lançamento",
+      vat: "impostos turcos inclusos",
+      period: "Os preços de lançamento valem para pré-pedidos feitos durante o período de lançamento.",
+      note: "Os preços de lançamento valem para pré-pedidos feitos durante o período de lançamento. Preços com IVA turco (KDV) incluso; impostos de importação não inclusos.",
+      hmd: "Vendido separadamente"
     }
   };
 
@@ -60,7 +68,8 @@
     tr: {hmd: "Geliştirme aşamasında · Fiyat ve çıkış tarihi kesinleşmedi.", set: "Geleneksel takım; Smart HMD dahil değildir."},
     en: {hmd: "In development · Price and launch date are unconfirmed.", set: "Traditional set; Smart HMD is not included."},
     ar: {hmd: "قيد التطوير · السعر وموعد الإطلاق غير محددين.", set: "طقم تقليدي؛ لا يشمل Smart HMD."},
-    ru: {hmd: "В разработке · Цена и дата выпуска не определены.", set: "Традиционный комплект; Smart HMD не включён."}
+    ru: {hmd: "В разработке · Цена и дата выпуска не определены.", set: "Традиционный комплект; Smart HMD не включён."},
+    pt: {hmd: "Em desenvolvimento · Preço e data de lançamento ainda não definidos.", set: "Conjunto tradicional; o Smart HMD não está incluído."}
   };
 
   var lang = (document.documentElement.lang || "tr").slice(0, 2);

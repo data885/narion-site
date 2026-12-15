@@ -42,23 +42,28 @@
     USD: { ad: "ABD", kod: "USD", ondalik: 2,
       elekEv: 0.17, elekIs: 0.13, kozEv: 10, kozIs: 7, tutEv: 60, tutIs: 45,
       personel: 3400, masaBasi: 400, pilSeans: 0.03, riskEvAy: 10, riskIsSeans: 0.15,
-      tutMin: 20, tutMax: 120, tutAdim: 5 }
+      tutMin: 20, tutMax: 120, tutAdim: 5 },
+    BRL: { ad: "Brezilya", kod: "BRL", ondalik: 2,
+      elekEv: 1.00, elekIs: 0.95, kozEv: 40, kozIs: 15, tutEv: 500, tutIs: 280,
+      personel: 3500, masaBasi: 2200, pilSeans: 0.16, riskEvAy: 55, riskIsSeans: 0.80,
+      tutMin: 100, tutMax: 700, tutAdim: 20 }
   };
 
   var OLCEK = [[10, 40, 1], [20, 75, 2], [30, 100, 2], [60, 220, 4]];
 
   var YEREL = "tr-TR", DIL = "tr";
-  var YERELLER = { tr: "tr-TR", en: "en-US", ar: "en-US", ru: "ru-RU" };
+  var YERELLER = { tr: "tr-TR", en: "en-US", ar: "en-US", ru: "ru-RU", pt: "pt-BR" };
   var ADLAR = {
-    en: { TRY: "Türkiye", AED: "UAE", SAR: "Saudi Arabia", RUB: "Russia", EUR: "Germany", USD: "USA" },
-    ar: { TRY: "تركيا", AED: "الإمارات", SAR: "السعودية", RUB: "روسيا", EUR: "ألمانيا", USD: "الولايات المتحدة" },
-    ru: { TRY: "Турция", AED: "ОАЭ", SAR: "Саудовская Аравия", RUB: "Россия", EUR: "Германия", USD: "США" }
+    en: { TRY: "Türkiye", AED: "UAE", SAR: "Saudi Arabia", RUB: "Russia", EUR: "Germany", USD: "USA", BRL: "Brazil" },
+    ar: { TRY: "تركيا", AED: "الإمارات", SAR: "السعودية", RUB: "روسيا", EUR: "ألمانيا", USD: "الولايات المتحدة", BRL: "البرازيل" },
+    ru: { TRY: "Турция", AED: "ОАЭ", SAR: "Саудовская Аравия", RUB: "Россия", EUR: "Германия", USD: "США", BRL: "Бразилия" },
+    pt: { TRY: "Turquia", AED: "Emirados Árabes", SAR: "Arábia Saudita", RUB: "Rússia", EUR: "Alemanha", USD: "EUA", BRL: "Brasil" }
   };
   function dilAyarla(d) { DIL = YERELLER[d] ? d : "tr"; YEREL = YERELLER[DIL]; }
   function pazarAdi(p) { return (ADLAR[DIL] && ADLAR[DIL][p.kod]) || p.ad; }
   function para(p, n, ondalikZorla) {
     var d = ondalikZorla == null ? (Math.abs(n) >= 100 ? 0 : p.ondalik) : ondalikZorla;
-    return new Intl.NumberFormat(YEREL, { style: "currency", currency: p.kod, currencyDisplay: "narrowSymbol",
+    return new Intl.NumberFormat(YEREL, { style: "currency", currency: p.kod, currencyDisplay: (DIL === "pt" && p.kod === "USD") ? "symbol" : "narrowSymbol",
       minimumFractionDigits: d, maximumFractionDigits: d }).format(n);
   }
   function sayi(n, d) {
@@ -121,6 +126,40 @@
     return r;
   }
 
+  /* Ziyaretçinin ülkesi: önce saat dilimi, sonra tarayıcı dilinin bölgesi.
+     Yalnız hesabı olan pazarlar döner; bilinmeyen ülkede sayfa dilinin varsayılanı kalır. */
+  var EURO = "AT BE CY DE EE ES FI FR GR HR IE IT LT LU LV MT NL PT SI SK".split(" ");
+  var BOLGE = { TR: "TRY", AE: "AED", SA: "SAR", RU: "RUB", US: "USD", BR: "BRL" };
+  EURO.forEach(function (u) { BOLGE[u] = "EUR"; });
+  var ABD_SD = /^(America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Juneau|Sitka|Nome|Adak|Metlakatla|Yakutat|Menominee|Indiana\/.*|Kentucky\/.*|North_Dakota\/.*)|Pacific\/Honolulu)$/;
+  var BR_SD = /^America\/(Sao_Paulo|Fortaleza|Recife|Bahia|Belem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Maceio|Araguaina|Santarem|Noronha|Eirunepe)$/;
+  var RU_SD = /^(Europe\/(Moscow|Samara|Volgograd|Kaliningrad|Kirov|Astrakhan|Saratov|Ulyanovsk)|Asia\/(Yekaterinburg|Omsk|Novosibirsk|Barnaul|Tomsk|Novokuznetsk|Krasnoyarsk|Irkutsk|Chita|Yakutsk|Khandyga|Vladivostok|Ust-Nera|Magadan|Sakhalin|Srednekolymsk|Kamchatka|Anadyr))$/;
+  var AB_SD = { "Europe/Berlin": "DE", "Europe/Paris": "FR", "Europe/Madrid": "ES", "Europe/Rome": "IT", "Europe/Amsterdam": "NL",
+    "Europe/Brussels": "BE", "Europe/Vienna": "AT", "Europe/Lisbon": "PT", "Europe/Dublin": "IE", "Europe/Helsinki": "FI",
+    "Europe/Athens": "GR", "Europe/Luxembourg": "LU", "Europe/Bratislava": "SK", "Europe/Ljubljana": "SI", "Europe/Tallinn": "EE",
+    "Europe/Riga": "LV", "Europe/Vilnius": "LT", "Europe/Zagreb": "HR", "Europe/Malta": "MT", "Asia/Nicosia": "CY", "Atlantic/Madeira": "PT",
+    "Atlantic/Azores": "PT", "Atlantic/Canary": "ES" };
+  function ulkePazari() {
+    try {
+      var sd = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+      if (sd === "Europe/Istanbul" || sd === "Asia/Istanbul") return "TRY";
+      if (sd === "Asia/Dubai") return "AED";
+      if (sd === "Asia/Riyadh") return "SAR";
+      if (RU_SD.test(sd)) return "RUB";
+      if (BR_SD.test(sd)) return "BRL";
+      if (ABD_SD.test(sd)) return "USD";
+      if (AB_SD[sd]) return "EUR";
+    } catch (e) {}
+    try {
+      var diller = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ""];
+      for (var i = 0; i < diller.length; i++) {
+        var b = String(diller[i]).split("-")[1];
+        if (b && BOLGE[b.toUpperCase()]) return BOLGE[b.toUpperCase()];
+      }
+    } catch (e) {}
+    return null;
+  }
+
   /* Sayfadaki data-m anahtarlarının metinleri. */
   function degerler(kod, dil) {
     if (dil) dilAyarla(dil);
@@ -163,14 +202,14 @@
   }
 
   var api = { PAZAR: PAZAR, F: F, ev: ev, lounge: lounge, degerler: degerler, para: para, sayi: sayi,
-    dilAyarla: dilAyarla, VARSAYILAN: { tr: "TRY", en: "USD", ar: "AED", ru: "RUB" } };
+    dilAyarla: dilAyarla, VARSAYILAN: { tr: "TRY", en: "USD", ar: "AED", ru: "RUB", pt: "BRL" }, ulkePazari: ulkePazari };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
   root.NarionMaliyet = api;
 
   /* ---------------- Tarayıcı tarafı ---------------- */
   var lang = (document.documentElement.lang || "tr").slice(0, 2);
   dilAyarla(lang);
-  var secili = api.VARSAYILAN[DIL] || "TRY";
+  var secili = ulkePazari() || api.VARSAYILAN[DIL] || "TRY";
 
   // Hesaplayıcıların ekrana yazdığı etiketler
   var METIN = {
@@ -197,7 +236,13 @@
       haftada: function (h, g, a) { return h + " раз в неделю" + (g ? " (" + g + " в день)" : "") + " (" + a + " сеансов/мес.)"; },
       riskEvet: "Да (с примерным резервом рисков)", riskHayir: "Нет (только уголь, плитка и табак)",
       waEv: function (p, h, y) { return "Здравствуйте, NARION! В примерном домашнем расчёте (" + p + ") для " + h + " сеансов в неделю годовая разница около " + y + ". Хочу узнать о запуске Smart HMD."; },
-      waIs: function (p, g, m, c, n) { return "Здравствуйте, NARION! Хочу оставить предварительную заявку на парк Smart HMD (" + p + ", " + g + " сеансов/день, ~" + m + " столов, примерный парк ~" + c + ", примерная чистая разница +" + n + "/мес.)."; } }
+      waIs: function (p, g, m, c, n) { return "Здравствуйте, NARION! Хочу оставить предварительную заявку на парк Smart HMD (" + p + ", " + g + " сеансов/день, ~" + m + " столов, примерный парк ~" + c + ", примерная чистая разница +" + n + "/мес.)."; } },
+    pt: { ay: " / mês", yil: " / ano", ayK: "/mês", saatYil: " horas / ano", kgKoz: " kg de carvão + ", kgTutYil: " kg de tabaco / ano",
+      tonKoz: " t de carvão + ", seansGun: " sessões / dia", personel: " pessoas (líquido +", masa: " mesas) • ~", ayKisa: " meses", kgAy: " kg/mês",
+      haftada: function (h, g, a) { return h + " vezes por semana" + (g ? " (" + g + " por dia)" : "") + " (" + a + " sessões/mês)"; },
+      riskEvet: "Sim (com margem de risco ilustrativa)", riskHayir: "Não (só carvão, fogareiro e tabaco)",
+      waEv: function (p, h, y) { return "Olá NARION, no cálculo ilustrativo para uso em casa (" + p + "), com " + h + " sessões por semana, a diferença anual ficou em ~" + y + ". Gostaria de informações sobre o lançamento do Smart HMD."; },
+      waIs: function (p, g, m, c, n) { return "Olá NARION, quero deixar um pré-pedido de frota Smart HMD (" + p + ", " + g + " sessões/dia, ~" + m + " mesas, frota ilustrativa ~" + c + ", diferença líquida ilustrativa +" + n + "/mês)."; } }
   };
   var T = METIN[DIL];
   try { var kayit = localStorage.getItem("narion-pazar"); if (kayit && PAZAR[kayit]) secili = kayit; } catch (e) {}

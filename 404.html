@@ -254,12 +254,13 @@
     </div>
 
     <div class="langs-box">
-      <div class="langs-label">DİL SEÇİMİ / LANGUAGE / اللغة / ЯЗЫК</div>
+      <div class="langs-label">DİL SEÇİMİ / LANGUAGE / اللغة / ЯЗЫК / IDIOMA</div>
       <nav class="langs-nav" aria-label="Language">
         <a href="/tr/" lang="tr" data-lang="tr" class="active" aria-current="page" onclick="switchLang('tr', event)">TR Türkçe</a>
         <a href="/en/" lang="en" data-lang="en" onclick="switchLang('en', event)">EN English</a>
         <a href="/ar/" lang="ar" data-lang="ar" onclick="switchLang('ar', event)">AR العربية</a>
         <a href="/ru/" lang="ru" data-lang="ru" onclick="switchLang('ru', event)">RU Русский</a>
+        <a href="/pt/" lang="pt-BR" data-lang="pt" onclick="switchLang('pt', event)">PT Português</a>
       </nav>
     </div>
   </main>
@@ -321,6 +322,19 @@
         homeUrl: "/ru/index.html",
         modelsUrl: "/ru/modeller.html",
         techUrl: "/ru/smart-hmd.html"
+      },
+      pt: {
+        docTitle: "404 — Página não encontrada | NARION Smart Hookah Systems",
+        badge: "ERRO 404 • PÁGINA NÃO ENCONTRADA",
+        title: "A página que você procura não existe",
+        desc: "A página solicitada pode ter sido movida, removida ou estar temporariamente indisponível. Conheça a nossa coleção ou volte ao início pelos links abaixo.",
+        home: "Voltar ao início →",
+        models: "Ver os 17 modelos",
+        tech: "Tecnologia Smart HMD",
+        foot: "© 2026 NARION Hookah Systems. Todos os direitos reservados.",
+        homeUrl: "/pt/index.html",
+        modelsUrl: "/pt/modeller.html",
+        techUrl: "/pt/smart-hmd.html"
       }
     };
 
@@ -365,10 +379,12 @@
       if (p === '/en' || p.startsWith('/en/')) { setLanguage('en'); return; }
       if (p === '/ar' || p.startsWith('/ar/')) { setLanguage('ar'); return; }
       if (p === '/ru' || p.startsWith('/ru/')) { setLanguage('ru'); return; }
+      if (p === '/pt' || p.startsWith('/pt/')) { setLanguage('pt'); return; }
       if (p === '/tr' || p.startsWith('/tr/')) { setLanguage('tr'); return; }
       const navLang = (navigator.language || navigator.userLanguage || '').toLowerCase();
       if (navLang.startsWith('ar')) setLanguage('ar');
       else if (navLang.startsWith('ru')) setLanguage('ru');
+      else if (navLang.startsWith('pt')) setLanguage('pt');
       else if (navLang.startsWith('en')) setLanguage('en');
       else setLanguage('tr');
     })();

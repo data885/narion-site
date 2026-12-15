@@ -102,6 +102,12 @@
       hata: 'Не удалось отправить. Пожалуйста, напишите на ' + ADRES + ' или повторите попытку.',
       varsayilanBasari: 'Ваш запрос получен. Мы свяжемся с вами в ближайшее время.',
       gonder: 'Отправить'
+    },
+    pt: {
+      gonderiliyor: 'Enviando…',
+      hata: 'Não foi possível enviar. Escreva para ' + ADRES + ' ou tente novamente.',
+      varsayilanBasari: 'Recebemos sua solicitação. Retornaremos em breve.',
+      gonder: 'Enviar'
     }
   };
   var T = METINLER[DIL] || METINLER.tr;
