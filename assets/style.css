@@ -3065,3 +3065,96 @@ body[data-wa-after-hero] .page-hero .crumbs{margin-bottom:14px}
 .wa-float .wa-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .wa-float .wa-ico { width: 48px; height: 48px; }
 .wa-float .wa-ico svg { width: 24px; height: 24px; }
+
+/* ---------- 16.12.2026 SİMETRİ: tüm sekme ve düğme grupları ----------
+   Kural: bir gruptaki seçenekler eşit genişlikte, eşit yükseklikte ve ortalı;
+   sığmayan son satır ortalanır. Dar ekranda tek ya da çift sütun. */
+
+/* 1) Üst menü: logo ile sağ düğmeler arasında ortalı, eşit aralıklı */
+@media (min-width: 1101px) {
+  .menu { margin-inline: auto; gap: 4px; }
+  .menu > .mi > a { justify-content: center; }
+}
+/* Dil düğmeleri: hepsi aynı genişlikte */
+.langs a {
+  min-width: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* 2) Düğme grupları (.btn kardeşleri): eşit genişlik.
+   Kapsayıcının display değerine DOKUNULMAZ (gizli menü/form mesajları gizli kalır);
+   yalnız esnek kutudaki düğmeler eşit pay alır. */
+:is(div, p, nav):has(> .btn + .btn):not(.stage-zoom-controls):not(.hero-cta-sec) { flex-wrap: wrap; }
+:is(div, p, nav):has(> .btn + .btn):not(.stage-zoom-controls):not(.hero-cta-sec) > .btn {
+  flex: 1 1 0 !important;
+  min-width: 0;
+  justify-content: center;
+  text-align: center;
+  white-space: normal;
+}
+/* 4+ düğme: satır başına 2, tek kalan tam satır */
+:is(div, p, nav):has(> .btn ~ .btn ~ .btn ~ .btn):not(.stage-zoom-controls) > .btn {
+  flex: 1 1 calc(50% - 12px) !important;
+}
+/* sınıfla tanımlı blok gruplar esnek kutuya alınır (bunlar gizlenmez) */
+.nr-ctas:has(> .btn + .btn), .rehber-links:has(> .btn + .btn) { display: flex; gap: 12px; }
+/* telefon: hepsi alt alta, tam genişlik */
+@media (max-width: 640px) {
+  :is(div, p, nav):has(> .btn + .btn):not(.stage-zoom-controls):not(.hero-cta-sec) > .btn { flex: 1 1 100% !important; }
+}
+
+/* 3) Sayfa içi sekmeler (Smart HMD tütün sekmeleri) ve model filtreleri */
+@media (min-width: 701px) {
+  .narion-tablist [role="tab"] { flex: 1 1 0; text-align: center; }
+  .filters { justify-content: center; }
+  .filters button { flex: 1 1 0; min-width: 0; text-align: center; justify-content: center; }
+  /* ana sayfa film sekmeleri */
+  .cinema-tabs {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    max-width: 760px;
+    margin-inline: auto;
+  }
+}
+.cinema-tab { text-align: center; }
+
+/* 4) Pazar / para birimi seçici: satır başına 4 eşit düğme, son satır ortalı */
+div.pazar-sec {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 760px;
+  margin-inline: auto !important;
+}
+div.pazar-sec > button {
+  flex: 0 0 calc((100% - 24px) / 4);
+  min-width: 0;
+  text-align: center;
+}
+@media (max-width: 640px) {
+  div.pazar-sec > button { flex-basis: calc((100% - 8px) / 2); }
+}
+/* 5) Rehber içindekiler: eşit kutular */
+.rehber-toc {
+  display: grid !important;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+.rehber-toc a { text-align: center; justify-content: center; }
+@media (max-width: 700px) {
+  .rehber-toc { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* dikey (sütun) esnek gruplarda eşit pay yerine tam genişlik */
+.hero-cta > .btn { flex: none !important; }
+/* 3B görünüm seçici */
+.stage-view-toggle { display: inline-grid !important; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.stage-view-toggle > * { text-align: center; justify-content: center; }
+/* mobil kart-tablolarda başlık (caption) daralıp harf harf dikilmesin */
+@media (max-width: 700px) {
+  .rehber-cmp-table caption, .luxe-table caption { display: block; width: auto; }
+}
