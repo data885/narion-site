@@ -341,13 +341,13 @@
             pills[j].classList.toggle('is-active', active);
             pills[j].setAttribute('aria-pressed', active ? 'true' : 'false');
           }
-          var temp = Number(btn.getAttribute('data-temp')) || 210;
+          var temp = Number(btn.getAttribute('data-temp')) || 270;
           if (tempEl) tempEl.textContent = temp + ' °C';
           if (preEl) preEl.textContent = btn.getAttribute('data-preheat') || '';
           if (densEl) densEl.textContent = btn.getAttribute('data-density') || '';
           if (noteEl) noteEl.textContent = btn.getAttribute('data-note') || '';
           if (meterEl) {
-            var scale = Math.min(1, Math.max(0.2, (temp - 150) / 140));
+            var scale = Math.min(1, Math.max(0.2, (temp - 240) / 60));
             meterEl.style.transform = 'scaleX(' + scale.toFixed(2) + ')';
           }
           if (typeof window.gtag === 'function') {

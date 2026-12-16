@@ -79,10 +79,10 @@
       stFaultTilt: 'ACİL KESİCİ: >35° DEVRİLME!',
       stFaultScorch: 'KORUMA: AKILLI KURU TÜTÜN KORUMASI!',
       stFaultSensorDiv: 'SENSÖR FARK HATASI (ÇİFT SENSÖR EMNİYETİ)',
-      stFaultHwComp: '335°C DONANIM KOMPARATÖR KESİCİ!',
+      stFaultHwComp: 'DONANIM KOMPARATÖR KESİCİ!',
       stFaultBat: 'BATARYA DÜŞÜK: 5 SN HOT-SWAP YAPIN',
       targetFmt: 'Hedef: {t}°C • {m}',
-      modes: ['Bekleme', 'Az Şerbetli (252°C)', 'Standart Blonde (278°C)', 'Bol Şerbetli (294°C)', 'Herbal (234°C)', 'Özel Reçete', 'Ön-Temizlik'],
+      modes: ['Bekleme', 'Az Şerbetli (252°C)', 'Standart Blonde (278°C)', 'Bol Şerbetli (294°C)', 'Herbal (255°C)', 'Özel Reçete', 'Ön-Temizlik'],
       bleUnsupported: 'Bu tarayıcıda Web Bluetooth kapalı (ör. iPhone Safari). Fiziksel başlığa bağlanmak için açılan penceredeki 3 adımlı yerel Wi-Fi (http://192.168.4.1) yolunu izleyin.',
       wsMixedBlocked: 'HTTPS sayfasından yerel ws://192.168.4.1 adresine doğrudan soket açılması tarayıcı güvenlik kuralı (Mixed Content) gereği engellenir. Cihazın kendi Wi-Fi ağına bağlanıp http://192.168.4.1 yerel arayüzünü açın.',
       wsUnreachable: '192.168.4.1:81 üzerinde fiziksel NARION başlığına ulaşılamadı. Lütfen cihazda 3 sn basılı tutup Wi-Fi AP modunu açtığınızdan emin olun. (Şu an Simülatör Modundasınız.)',
@@ -106,10 +106,10 @@
       stFaultTilt: 'SAFETY CUTOFF: >35° TILT!',
       stFaultScorch: 'GUARD: SMART DRY-BOWL GUARD!',
       stFaultSensorDiv: 'DUAL-SENSOR DIVERGENCE (>15°C)',
-      stFaultHwComp: '335°C HW COMPARATOR TRIP!',
+      stFaultHwComp: 'HW COMPARATOR TRIP!',
       stFaultBat: 'LOW BATTERY: 5s HOT-SWAP NEEDED',
       targetFmt: 'Target: {t}°C • {m}',
-      modes: ['Standby', 'Low-Syrup (252°C)', 'Classic Blonde (278°C)', 'Juicy Blonde (294°C)', 'Herbal (234°C)', 'Custom Recipe', 'Self-Clean'],
+      modes: ['Standby', 'Low-Syrup (252°C)', 'Classic Blonde (278°C)', 'Juicy Blonde (294°C)', 'Herbal (255°C)', 'Custom Recipe', 'Self-Clean'],
       bleUnsupported: 'Web Bluetooth is unavailable in this browser (e.g. iPhone Safari). Follow the 3-step local Wi-Fi guide (http://192.168.4.1) in the modal to connect to a physical head.',
       wsMixedBlocked: 'Browsers block ws://192.168.4.1 sockets from an HTTPS page (Mixed Content). Join the HMD Wi-Fi AP and open http://192.168.4.1 directly.',
       wsUnreachable: 'Could not reach a physical NARION head at 192.168.4.1:81. Hold the HMD button for 3s to enable WPA2 Wi-Fi AP mode. (Remaining in Simulator Mode.)',
@@ -133,10 +133,10 @@
       stFaultTilt: 'فصل أمان فوري: ميلان >35°!',
       stFaultScorch: 'حماية: جفاف المعسل (انخفاض الحمل)',
       stFaultSensorDiv: 'خطأ تباين المستشعرين (>15°C)',
-      stFaultHwComp: 'فصل مقارن الأمان المادي 335°C!',
+      stFaultHwComp: 'فصل مقارن الأمان المادي!',
       stFaultBat: 'بطارية منخفضة: تبديل خلال 5 ثوانٍ',
       targetFmt: 'الهدف: {t}°C • {m}',
-      modes: ['استعداد', 'بلوند (190°C)', 'متوسط (215°C)', 'دارك (235°C)', 'أعشاب (180°C)', 'مخصص PID', 'تنظيف'],
+      modes: ['استعداد', 'قليل الدبس (252°C)', 'بلوند كلاسيك (278°C)', 'غني بالدبس (294°C)', 'أعشاب (255°C)', 'مخصص PID', 'تنظيف'],
       bleUnsupported: 'متصفحك لا يدعم Web Bluetooth (مثل Safari على iPhone). اتبع خطوات Wi-Fi المحلية (http://192.168.4.1) في النافذة المنبثقة.',
       wsMixedBlocked: 'يمنع المتصفح فتح اتصال ws:// محلي من صفحة HTTPS. اتصل بشبكة الجهاز وافتح http://192.168.4.1 مباشرة.',
       wsUnreachable: 'تعذر الوصول إلى جهاز فعلي على 192.168.4.1:81. (أنت الآن في وضع المحاكاة).',
@@ -160,10 +160,10 @@
       stFaultTilt: 'АВАРИЙНЫЙ СТОП: НАКЛОН >35°!',
       stFaultScorch: 'ЗАЩИТА: СУХАЯ ЧАША (DUTY-DROP)',
       stFaultSensorDiv: 'РАСХОЖДЕНИЕ ДАТЧИКОВ (>15°C)',
-      stFaultHwComp: 'АППАРАТНАЯ ОТСЕЧКА 335°C!',
+      stFaultHwComp: 'АППАРАТНАЯ ОТСЕЧКА!',
       stFaultBat: 'НИЗКИЙ ЗАРЯД: HOT-SWAP 5 СЕК',
       targetFmt: 'Цель: {t}°C • {m}',
-      modes: ['Ожидание', 'Blonde (190°C)', 'Medium (215°C)', 'Dark (235°C)', 'Herbal (180°C)', 'Свой PID', 'Очистка'],
+      modes: ['Ожидание', 'Мало патоки (252°C)', 'Классический Blonde (278°C)', 'Много патоки (294°C)', 'Травяной (255°C)', 'Свой PID', 'Очистка'],
       bleUnsupported: 'Web Bluetooth недоступен в этом браузере (например, iOS Safari). Следуйте инструкции в окне для входа на http://192.168.4.1.',
       wsMixedBlocked: 'Браузер блокирует ws://192.168.4.1 со страницы HTTPS (Mixed Content). Подключитесь к Wi-Fi чаши и откройте http://192.168.4.1.',
       wsUnreachable: 'Устройство на 192.168.4.1:81 не найдено. Удерживайте кнопку чаши 3 сек для включения Wi-Fi AP. (Активен режим симулятора.)',
@@ -187,10 +187,10 @@
       stFaultTilt: 'CORTE DE SEGURANÇA: INCLINAÇÃO >35°!',
       stFaultScorch: 'PROTEÇÃO: ROSH SECO DETECTADO',
       stFaultSensorDiv: 'DIVERGÊNCIA ENTRE SENSORES (>15°C)',
-      stFaultHwComp: 'CORTE DE HARDWARE 335°C!',
+      stFaultHwComp: 'CORTE DE HARDWARE!',
       stFaultBat: 'BATERIA BAIXA: TROCA A QUENTE EM 5 s',
       targetFmt: 'Meta: {t}°C • {m}',
-      modes: ['Espera', 'Pouco melaço (252°C)', 'Blonde clássico (278°C)', 'Blonde suculento (294°C)', 'Herbal (234°C)', 'Receita personalizada', 'Autolimpeza'],
+      modes: ['Espera', 'Pouco melaço (252°C)', 'Blonde clássico (278°C)', 'Blonde suculento (294°C)', 'Herbal (255°C)', 'Receita personalizada', 'Autolimpeza'],
       bleUnsupported: 'Este navegador não oferece Web Bluetooth (ex.: Safari no iPhone). Siga o guia de Wi-Fi local em 3 passos (http://192.168.4.1) na janela para conectar a um rosh físico.',
       wsMixedBlocked: 'O navegador bloqueia ws://192.168.4.1 a partir de uma página HTTPS (conteúdo misto). Conecte-se ao Wi-Fi do HMD e abra http://192.168.4.1 diretamente.',
       wsUnreachable: 'Não foi possível alcançar um rosh NARION em 192.168.4.1:81. Segure o botão do HMD por 3 s para ativar o Wi-Fi. (Continuando no modo simulador.)',
@@ -411,7 +411,7 @@
     }
 
     if (opcode === CMD.SET_MODE) {
-      var modeTemps = { 1: 252, 2: 278, 3: 294, 4: 234 };
+      var modeTemps = { 1: 252, 2: 278, 3: 294, 4: 255 };
       var nextT = modeTemps[p1] || twin.baseTargetC;
       if (twin.loungeLock && pin !== twin.sommelierPin && (nextT < twin.lockMinC || nextT > twin.lockMaxC)) {
         showToast(T.lockBlocked);
@@ -431,7 +431,7 @@
         return;
       }
       twin.modeId = MODE.CUSTOM;
-      twin.baseTargetC = Math.max(170, Math.min(320, reqC));
+      twin.baseTargetC = Math.max(250, Math.min(300, reqC));
       twin.purgeTrimC = 0;
       twin.purgeUntil = 0;
       twin.autoSleep = false;
@@ -496,8 +496,8 @@
         effTarget = Math.min(twin.baseTargetC, 185);
       } else {
         effTarget = twin.baseTargetC - (twin.purgeTrimC || 0) + (twin.manualBoost ? 15 : 0);
-        if (effTarget < 170) effTarget = 170;
-        if (effTarget > 320) effTarget = 320;
+        if (effTarget < 250) effTarget = 250;
+        if (effTarget > 300) effTarget = 300;
       }
     }
     twin.targetC = effTarget;
@@ -660,8 +660,8 @@
   // -------------------------------------------------------------------------
   function syncSliderCssVars(slider) {
     if (!slider) return;
-    slider.style.setProperty('--attr-min', slider.min || 170);
-    slider.style.setProperty('--attr-max', slider.max || 320);
+    slider.style.setProperty('--attr-min', slider.min || 250);
+    slider.style.setProperty('--attr-max', slider.max || 300);
     slider.style.setProperty('--control-value', slider.value);
     var modeLabel = T.modes[twin.modeId] || '';
     slider.setAttribute('aria-valuetext', slider.value + '°C — ' + modeLabel);
@@ -743,7 +743,7 @@
       stateLabel = T.stPreheat;
     }
 
-    var pct = Math.max(8, Math.min(98, Math.round(((f.actualC - 25) / (320 - 25)) * 100)));
+    var pct = Math.max(8, Math.min(98, Math.round(((f.actualC - 25) / (300 - 25)) * 100)));
     if (ring) {
       ring.style.setProperty('--halo-color', haloColor);
       ring.style.setProperty('--dial-pct', pct + '%');
@@ -844,7 +844,7 @@
     var btnPlus = document.getElementById('nc-step-plus');
     if (btnMinus && slider) {
       btnMinus.addEventListener('click', function () {
-        var v = Math.max(170, Number(slider.value) - 1);
+        var v = Math.max(250, Number(slider.value) - 1);
         slider.value = String(v);
         syncSliderCssVars(slider);
         setText('nc-slider-val', v + '°C');
@@ -853,7 +853,7 @@
     }
     if (btnPlus && slider) {
       btnPlus.addEventListener('click', function () {
-        var v = Math.min(320, Number(slider.value) + 1);
+        var v = Math.min(300, Number(slider.value) + 1);
         slider.value = String(v);
         syncSliderCssVars(slider);
         setText('nc-slider-val', v + '°C');
@@ -1060,13 +1060,13 @@
   // 8. Rev R2.2 Tobacco Brand & Molasses Smart Assistant + Cool-Touch Fan
   // -------------------------------------------------------------------------
   var TOBACCO_DB = {
-    adalya:   { name: 'Adalya / Jibiar / Holster', preC: 310, preMin: 3.8, sessionC: 292, guardC: 280, syrupG: 14.2 },
-    alfakher: { name: 'Al Fakher / Serbetli',      preC: 294, preMin: 3.5, sessionC: 278, guardC: 266, syrupG: 12.8 },
-    nakhla:   { name: 'Nakhla (Az Şerbetli/Kuru)', preC: 268, preMin: 2.5, sessionC: 252, guardC: 242, syrupG: 8.5  },
-    darkside: { name: 'Darkside / Musthave',       preC: 296, preMin: 3.5, sessionC: 282, guardC: 270, syrupG: 13.5 },
-    tangiers: { name: 'Tangiers Noir / Birquq',    preC: 262, preMin: 3.0, sessionC: 248, guardC: 240, syrupG: 11.0 },
-    starbuzz: { name: 'Starbuzz / Fumari (VG)',    preC: 312, preMin: 3.8, sessionC: 295, guardC: 282, syrupG: 14.8 },
-    herbal:   { name: 'Bitkisel / 0 Nikotin',      preC: 248, preMin: 3.0, sessionC: 234, guardC: 225, syrupG: 13.0 }
+    adalya:   { name: 'Adalya / Jibiar / Holster', preC: 300, preMin: 7.0, sessionC: 288, guardC: 278, syrupG: 14.2 },
+    alfakher: { name: 'Al Fakher / Serbetli',      preC: 294, preMin: 6.5, sessionC: 278, guardC: 266, syrupG: 12.8 },
+    nakhla:   { name: 'Nakhla (Az Şerbetli/Kuru)', preC: 270, preMin: 5.0, sessionC: 258, guardC: 252, syrupG: 8.5  },
+    darkside: { name: 'Darkside / Musthave',       preC: 296, preMin: 6.5, sessionC: 282, guardC: 270, syrupG: 13.5 },
+    tangiers: { name: 'Tangiers Noir / Birquq',    preC: 272, preMin: 6.0, sessionC: 260, guardC: 252, syrupG: 11.0 },
+    starbuzz: { name: 'Starbuzz / Fumari (VG)',    preC: 300, preMin: 7.5, sessionC: 292, guardC: 282, syrupG: 14.8 },
+    herbal:   { name: 'Bitkisel / 0 Nikotin',      preC: 265, preMin: 5.5, sessionC: 255, guardC: 250, syrupG: 13.0 }
   };
 
   function computeSelectedRecipe() {
@@ -1078,7 +1078,7 @@
     var syrupAdj = (sEl && sEl.value === 'low') ? -10 : ((sEl && sEl.value === 'high') ? 8 : 0);
     var packAdj = (pEl && pEl.value === 'dense') ? -4 : ((pEl && pEl.value === 'semi') ? 3 : 0);
     var delta = syrupAdj + packAdj;
-    var clamp = function (x) { return Math.max(170, Math.min(320, Math.round(x))); };
+    var clamp = function (x) { return Math.max(250, Math.min(300, Math.round(x))); };
     return {
       name: base.name,
       preC: clamp(base.preC + delta),
