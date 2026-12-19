@@ -3158,3 +3158,12 @@ div.pazar-sec > button {
 @media (max-width: 700px) {
   .rehber-cmp-table caption, .luxe-table caption { display: block; width: auto; }
 }
+
+/* model sayfası: farklı açılardan görsel şeridi */
+.aci-galeri { display: grid; gap: 14px; min-inline-size: 0; }
+.aci-serit { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.aci-serit button { appearance: none; -webkit-appearance: none; background: #0d0d12; border: 1px solid var(--line); border-radius: 10px; padding: 0; overflow: hidden; cursor: pointer; color: var(--text-muted); font: inherit; font-size: 12px; letter-spacing: .04em; display: grid; transition: border-color .2s, color .2s; }
+.aci-serit button img { width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; display: block; }
+.aci-serit button span { padding: 7px 4px 8px; text-align: center; }
+.aci-serit button:hover, .aci-serit button:focus-visible { border-color: var(--gold); }
+.aci-serit button.on { border-color: var(--gold); color: var(--gold-light); }
